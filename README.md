@@ -15,5 +15,13 @@ Slides for the exam training (Spring Certified Professional, 2V0-72.22, Spring 5
 | 3 | Configurations and scanning |
 | 4 | Dependency resolution |
 | 5 | Scopes |
+| 6 | Lifecycle |
+| 7 | Post-processors |
+| 8 | Properties |
+| 9 | Profiles |
+| 10 | SpEL |
+| 11 | AOP concepts |
+| 12 | Pointcuts |
+| 13 | Advice types |
 
-More blocks follow during the course.
+The slides of each block are added when the block starts.
