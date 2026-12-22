@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Professional 2V0-72.22: Mock Exam Day 2, solution</title>
+<style>
+  :root { --ink:#1b1f24; --label:#5a6472; --hair:#d5dbe3; --bar:#2b3038; --soft:#f3f5f8; --sel:#e6ebf2; --accent:#8a1c2b; --good:#1e7a4f; --bad:#b0413a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; font-size:16px; display:flex; flex-direction:column; }
+  code, pre { font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size:0.92em; }
+  header { background:var(--bar); color:#fff; display:flex; align-items:center; gap:24px; padding:10px 24px; flex:none; }
+  header .title { font-weight:600; flex:1; }
+  header .count, header .time { font-variant-numeric:tabular-nums; }
+  header .time.low { color:#ffb4ab; font-weight:600; }
+  main { flex:1; overflow:auto; padding:28px 24px 40px; }
+  .page { max-width:960px; margin:0 auto; }
+  footer { flex:none; border-top:1px solid var(--hair); background:var(--soft); display:flex; align-items:center; gap:10px; padding:10px 24px; }
+  footer .spacer { flex:1; }
+  button { font:inherit; padding:8px 18px; border:1px solid #9aa3af; background:#fff; color:var(--ink); border-radius:3px; cursor:pointer; }
+  button:hover { background:var(--sel); }
+  button.primary { background:var(--bar); color:#fff; border-color:var(--bar); }
+  button.primary:hover { background:#3d434d; }
+  button:disabled { opacity:0.4; cursor:default; }
+  label.mark { display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:19px; margin:28px 0 10px; }
+  .sub { color:var(--label); margin:0 0 20px; }
+  .rules li { margin:6px 0; line-height:1.45; }
+  .qhead { color:var(--label); font-size:14px; margin-bottom:10px; display:flex; gap:16px; }
+  .qhead .marked { color:var(--accent); font-weight:600; }
+  .qtext { font-size:17px; line-height:1.5; margin:0 0 14px; }
+  .choose { font-style:italic; color:var(--label); white-space:nowrap; }
+  .code { position:relative; border-left:2px solid #8b939e; background:#fafbfc; padding:10px 16px; margin:12px 0; overflow-x:auto; }
+  .code pre { margin:0; line-height:1.45; }
+  .code.main { padding-top:24px; }
+  .code.main::before { content:"main"; position:absolute; top:5px; left:16px; font-family:"SF Mono", Menlo, Consolas, monospace; font-size:12px; color:var(--label); }
+  .options { margin-top:18px; border-top:1px solid var(--hair); }
+  .opt { display:flex; gap:12px; align-items:flex-start; padding:11px 10px; border-bottom:1px solid var(--hair); cursor:pointer; line-height:1.45; }
+  .opt:hover { background:var(--soft); }
+  .opt.on { background:var(--sel); }
+  .opt input { pointer-events:none; margin-top:4px; width:17px; height:17px; flex:none; cursor:pointer; }
+  .opt .l { font-weight:600; width:22px; flex:none; }
+  .opt.locked { cursor:default; }
+  .opt.locked:hover { background:transparent; }
+  .opt.locked.on { background:var(--sel); }
+  .hint { color:var(--bad); font-size:14px; min-height:20px; margin-top:8px; }
+  table.review { border-collapse:collapse; width:100%; margin-top:8px; }
+  table.review th, table.review td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--hair); }
+  table.review th { font-size:14px; color:var(--label); font-weight:600; }
+  table.review tr.row { cursor:pointer; }
+  table.review tr.row:hover { background:var(--soft); }
+  .st-un { color:var(--bad); }
+  .st-mark { color:var(--accent); font-weight:600; }
+  .ok { color:var(--good); font-weight:600; }
+  .no { color:var(--bad); font-weight:600; }
+  .reviewbar { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 4px; }
+  .box { border:1px solid var(--hair); background:var(--soft); padding:14px 18px; margin:16px 0; line-height:1.5; }
+  .score { font-size:44px; font-weight:700; margin:8px 0; }
+  .verdict { font-size:22px; font-weight:700; }
+  .verdict.pass { color:var(--good); }
+  .verdict.fail { color:var(--bad); }
+  .dialog { position:fixed; inset:0; background:rgba(20,24,30,0.45); display:none; align-items:center; justify-content:center; padding:20px; }
+  .dialog.show { display:flex; }
+  .dialog .panel { background:#fff; max-width:720px; width:100%; max-height:85vh; overflow:auto; padding:22px 26px; border-radius:4px; box-shadow:0 10px 40px rgba(0,0,0,0.25); }
+  .dialog .actions { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+  input[type=text] { font:inherit; padding:7px 10px; border:1px solid #9aa3af; border-radius:3px; width:280px; }
+  .small { font-size:14px; color:var(--label); }
+  table.roomtable { width:auto; margin:4px 0 10px; font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; }
+  table.roomtable th, table.roomtable td { padding:3px 22px 3px 0; }
+
+  body { display:block; }
+  header { position:sticky; top:0; z-index:2; }
+  main { overflow:visible; }
+  .jump { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 6px; }
+  .jump a { display:inline-block; min-width:34px; text-align:center; padding:4px 0; border:1px solid var(--hair); color:var(--ink); text-decoration:none; font-size:14px; }
+  .jump a:hover { background:var(--sel); }
+  .q { border-top:2px solid var(--bar); padding-top:16px; margin-top:34px; scroll-margin-top:60px; }
+  .opt { cursor:default; }
+  .opt:hover { background:transparent; }
+  .opt.right { background:#eaf5ef; }
+  .opt .mark { width:22px; flex:none; font-weight:700; }
+  .opt.right .mark, .opt.right .l { color:var(--good); }
+  .explain { border-left:3px solid var(--good); background:#f4faf6; padding:12px 16px; margin:14px 0 0; line-height:1.5; }
+  .explain h3 { margin:0 0 6px; font-size:16px; color:var(--good); }
+  .explain .why { display:flex; gap:10px; margin-top:6px; }
+  .explain .why b { width:18px; flex:none; }
+  .explain .why .s { width:16px; flex:none; font-weight:700; }
+  .explain .why.yes .s { color:var(--good); }
+  .explain .why.nope .s { color:var(--bad); }
+  details summary { cursor:pointer; font-weight:600; margin:10px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">Spring Professional 2V0-72.22 &middot; Mock Exam Day 2 &middot; Solution</div>
+</header>
+<main><div class="page" id="page"></div></main>
+<script>
+"use strict";
+const QUESTIONS = [
+{
+"id": "j1",
+"section": "JDBC",
+"choose": 1,
+"html": "The <code>room</code> table holds its five starting rows. What does <code>main</code> print?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": true,
+"code": "int changed = jdbc.update(\"update room set price = price + 10 where floor = ?\", 2);\nInteger expensive = jdbc.queryForObject(\n        \"select count(*) from room where price > ?\", Integer.class, 100);\nSystem.out.println(changed + \" \" + expensive);"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>1 2</code>"
+},
+{
+"letter": "B",
+"html": "<code>3 1</code>"
+},
+{
+"letter": "C",
+"html": "<code>3 2</code>"
+},
+{
+"letter": "D",
+"html": "<code>5 2</code>"
+}
+],
+"h": "affc6582e46d6964464b9e8fc761c32de3688ac6a0e89028e3cf0e0e4a44238e",
+"solution": {
+"key": "C",
+"intro": "<code>update</code> returns the number of rows the statement changed: the three rooms on floor 2. Afterwards 202 costs 105 and 203 costs 120, room 102 costs exactly 100 and does not count.",
+"why": {
+"A": "<code>update</code> returns a row count, not a success flag of 1.",
+"B": "1 is the count before the update. Without a transaction each statement commits at once, and the next query sees the new prices.",
+"C": "Three rows changed, two rooms cost more than 100.",
+"D": "The <code>where</code> clause limits the update to floor 2. Rows that the statement only reads do not count."
+}
+}
+},
+{
+"id": "t9",
+"section": "Transactions",
+"choose": 1,
+"html": "The project has <code>spring-boot-starter-jdbc</code> and H2. There is no <code>@EnableTransactionManagement</code> and no transaction manager bean of your own. <code>main</code> calls <code>bill(\"Ann\")</code> and catches the exception. What happens?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class InvoiceService {\n    // jdbc and constructor left out\n    @Transactional\n    public void bill(String guest) {\n        jdbc.update(\"insert into booking (guest) values (?)\", guest);\n        throw new IllegalStateException(\"printer offline\");\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "Boot creates a transaction manager and switches transaction management on: the row is rolled back."
+},
+{
+"letter": "B",
+"html": "The context does not start, because no <code>PlatformTransactionManager</code> bean is defined."
+},
+{
+"letter": "C",
+"html": "<code>@Transactional</code> is ignored without <code>@EnableTransactionManagement</code>: the row stays."
+},
+{
+"letter": "D",
+"html": "Boot creates a transaction manager, but without <code>@EnableTransactionManagement</code> no proxy uses it: the row stays."
+}
+],
+"h": "c55f145fd5477f9aac10b9a7fbdd8bf9c420fd7dee13fd0883232c09f09ebc1f",
+"solution": {
+"key": "A",
+"intro": "With <code>spring-jdbc</code> on the classpath and a <code>DataSource</code> bean (Boot creates one for H2), Boot's auto-configuration creates a <code>DataSourceTransactionManager</code> (in Boot 2.5 the subclass <code>JdbcTransactionManager</code>) and switches transaction management on itself.",
+"why": {
+"A": "Manager and proxy come from Boot. The runtime exception rolls back.",
+"B": "The manager is auto-configured, so nothing is missing.",
+"C": "Boot switches transaction management on for you. <code>InvoiceService</code> is a proxy.",
+"D": "Boot does both: the manager and the switch."
+}
+}
+},
+{
+"id": "s2",
+"section": "Spring Boot",
+"choose": 2,
+"html": "The three classes below are the whole application. Which two statements are true after the start?",
+"blocks": [
+{
+"main": false,
+"code": "package com.example.hotel;\n@SpringBootApplication\npublic class HotelApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(HotelApplication.class, args);\n    }\n}\n\npackage com.example.hotel.data;\n@Repository\npublic class RoomDao { }\n\npackage com.example.pricing;\n@Component\npublic class PriceRules { }"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>RoomDao</code> is a bean."
+},
+{
+"letter": "B",
+"html": "<code>PriceRules</code> is a bean, because it is in a sub-package of <code>com.example</code>."
+},
+{
+"letter": "C",
+"html": "There is a <code>JdbcTemplate</code> bean, although no class of the application declares one."
+},
+{
+"letter": "D",
+"html": "<code>RoomDao</code> is a bean only if <code>HotelApplication</code> adds <code>@ComponentScan(\"com.example.hotel.data\")</code>."
+},
+{
+"letter": "E",
+"html": "Boot scans the whole classpath for <code>@Component</code> classes, so <code>PriceRules</code> is a bean."
+}
+],
+"h": "9cabaa9bf65fdf20a9081b93e49adb4c252106d068434e9b8188e4ce8cd95336",
+"solution": {
+"key": "AC",
+"intro": "<code>@SpringBootApplication</code> scans the package of the class it is on and its sub-packages, here <code>com.example.hotel</code>. Auto-configuration runs independently of the scan.",
+"why": {
+"A": "<code>com.example.hotel.data</code> is a sub-package of <code>com.example.hotel</code>.",
+"B": "<code>com.example.pricing</code> is not below <code>com.example.hotel</code>. The package of the main class counts, not its parent.",
+"C": "The <code>JdbcTemplate</code> comes from auto-configuration.",
+"D": "The scan of <code>@SpringBootApplication</code> already covers sub-packages.",
+"E": "Only the base package and its sub-packages are scanned."
+}
+}
+},
+{
+"id": "j2",
+"section": "JDBC",
+"choose": 1,
+"html": "There is no room with the number <code>999</code>. What happens when <code>main</code> runs?",
+"blocks": [
+{
+"main": false,
+"code": "@Repository\npublic class RoomDao {\n    private final JdbcTemplate jdbc;\n\n    public RoomDao(JdbcTemplate jdbc) {\n        this.jdbc = jdbc;\n    }\n\n    public int priceOf(String number) {\n        return jdbc.queryForObject(\n                \"select price from room where number = ?\", Integer.class, number);\n    }\n}"
+},
+{
+"main": true,
+"code": "System.out.println(context.getBean(RoomDao.class).priceOf(\"999\"));"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "It prints <code>0</code>."
+},
+{
+"letter": "B",
+"html": "A <code>NullPointerException</code> is thrown, because <code>queryForObject</code> returns <code>null</code> and <code>null</code> cannot become an <code>int</code>."
+},
+{
+"letter": "C",
+"html": "The class does not compile: <code>priceOf</code> must declare <code>throws SQLException</code>."
+},
+{
+"letter": "D",
+"html": "An <code>EmptyResultDataAccessException</code> is thrown."
+}
+],
+"h": "9ee28a777388b204dfa9eb4dc1e499d1592581dfb41f08c71cc428ca43247d40",
+"solution": {
+"key": "D",
+"intro": "<code>queryForObject</code> expects exactly one row. With none it throws before it returns anything.",
+"why": {
+"A": "Spring does not invent a default value for a missing row.",
+"B": "<code>queryForObject</code> never returns <code>null</code> for a missing row, so there is nothing to unbox. (A row whose column is <code>NULL</code> would give <code>null</code>.)",
+"C": "<code>JdbcTemplate</code> throws no checked exceptions. Its exceptions are unchecked <code>DataAccessException</code>s.",
+"D": "No row: <code>EmptyResultDataAccessException</code>, a subclass of <code>IncorrectResultSizeDataAccessException</code>."
+}
+}
+},
+{
+"id": "t2",
+"section": "Transactions",
+"choose": 1,
+"html": "<code>main</code> calls both methods. What does <code>booking</code> hold afterwards?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class BookingService {\n    private final JdbcTemplate jdbc;\n    // constructor sets jdbc\n\n    @Transactional\n    public void book(String guest) {\n        jdbc.update(\"insert into booking (guest) values (?)\", guest);\n        charge(guest);\n    }\n\n    @Transactional\n    public void bookAndTryCharge(String guest) {\n        jdbc.update(\"insert into booking (guest) values (?)\", guest);\n        try {\n            charge(guest);\n        } catch (IllegalStateException e) {\n            System.out.println(\"pay at the desk\");\n        }\n    }\n\n    private void charge(String guest) {\n        throw new IllegalStateException(\"card declined for \" + guest);\n    }\n}"
+},
+{
+"main": true,
+"code": "BookingService service = context.getBean(BookingService.class);\ntry {\n    service.book(\"Ann\");\n} catch (IllegalStateException e) {\n    System.out.println(e.getMessage());\n}\nservice.bookAndTryCharge(\"Ben\");"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "No rows."
+},
+{
+"letter": "B",
+"html": "Only <code>Ben</code>."
+},
+{
+"letter": "C",
+"html": "<code>Ann</code> and <code>Ben</code>."
+},
+{
+"letter": "D",
+"html": "Only <code>Ann</code>."
+}
+],
+"h": "ffed672ecf76cc696650c4f0e97e84f5e856b2f3db0ee76352309b929c279c58",
+"solution": {
+"key": "B",
+"intro": "The proxy decides when a <code>@Transactional</code> method ends: a runtime exception that leaves it means rollback, a normal return means commit, unless the transaction was marked rollback-only before.",
+"why": {
+"A": "<code>bookAndTryCharge</code> catches the exception itself and returns normally, so its transaction commits.",
+"B": "<code>Ann</code> is rolled back, <code>Ben</code> is committed.",
+"C": "The <code>IllegalStateException</code> leaves <code>book</code>, which rolls back the insert of <code>Ann</code>.",
+"D": "It is the other way round: the exception leaves <code>book</code> and is caught inside <code>bookAndTryCharge</code>."
+}
+}
+},
+{
+"id": "d1",
+"section": "JPA and Spring Data",
+"choose": 1,
+"html": "The project uses <code>spring-boot-starter-data-jpa</code>. <code>Room</code> is an entity with the fields <code>number</code> (the <code>@Id</code>), <code>floor</code> and <code>price</code>, and its table holds the five starting rows. There is no class that implements <code>RoomRepository</code>. What does <code>main</code> print?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": false,
+"code": "public interface RoomRepository extends JpaRepository<Room, String> {\n    long countByFloor(int floor);\n}"
+},
+{
+"main": true,
+"code": "System.out.println(context.getBean(RoomRepository.class).countByFloor(2));"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>3</code>"
+},
+{
+"letter": "B",
+"html": "Nothing: the start fails, because a count method needs a <code>@Query</code>."
+},
+{
+"letter": "C",
+"html": "Nothing: the start fails, because <code>RoomRepository</code> has no <code>@Repository</code>."
+},
+{
+"letter": "D",
+"html": "Nothing: <code>getBean</code> throws a <code>NoSuchBeanDefinitionException</code>, because no class implements the interface."
+}
+],
+"h": "8df894714d9d4b9a3d5711191f2b2d4189f3ce7343fe553cb4197866aad627ed",
+"solution": {
+"key": "A",
+"intro": "Spring Data creates the implementation of the interface at startup. It derives the query from the method name: <code>countBy</code> plus the property <code>floor</code>.",
+"why": {
+"A": "Three rooms on floor 2.",
+"B": "<code>countBy</code> is a derived query just like <code>findBy</code>.",
+"C": "Spring Data finds interfaces that extend <code>Repository</code>. <code>@Repository</code> is not needed.",
+"D": "The bean is a proxy that Spring Data creates for the interface."
+}
+}
+},
+{
+"id": "s4",
+"section": "Spring Boot",
+"choose": 1,
+"html": "<code>application.properties</code> holds the one line <code>hotel.max-guests=4</code>. What does <code>main</code> print?",
+"blocks": [
+{
+"main": false,
+"code": "@ConfigurationProperties(prefix = \"hotel\")\npublic class HotelProperties {\n    private int maxGuests = 2;\n    private String currency;\n    // getters and setters\n}\n\n@SpringBootApplication\n@EnableConfigurationProperties(HotelProperties.class)\npublic class HotelApplication { }"
+},
+{
+"main": true,
+"code": "HotelProperties p = context.getBean(HotelProperties.class);\nSystem.out.println(p.getMaxGuests() + \" \" + p.getCurrency());"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>2 null</code>, because <code>max-guests</code> and <code>maxGuests</code> are different names."
+},
+{
+"letter": "B",
+"html": "Nothing: the start fails, because <code>hotel.currency</code> is missing."
+},
+{
+"letter": "C",
+"html": "<code>4 null</code>"
+},
+{
+"letter": "D",
+"html": "Nothing: the start fails, because <code>HotelProperties</code> has no <code>@Component</code>."
+}
+],
+"h": "441919700a3d8579e610797a571b8896d98fcaab0b5640aeb65fb52568f040ad",
+"solution": {
+"key": "C",
+"intro": "<code>@ConfigurationProperties</code> uses relaxed binding: <code>max-guests</code> binds to <code>maxGuests</code>. A missing key leaves the field as it is.",
+"why": {
+"A": "The kebab-case form is the recommended way to write the key for <code>maxGuests</code>.",
+"B": "A missing property is no error. <code>currency</code> keeps its value <code>null</code>.",
+"C": "4 from the file, <code>null</code> for the missing key.",
+"D": "<code>@EnableConfigurationProperties(HotelProperties.class)</code> registers the class as a bean."
+}
+}
+},
+{
+"id": "j4",
+"section": "JDBC",
+"choose": 2,
+"html": "Room <code>101</code> exists already (<code>number</code> is the primary key). Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "public void add(String number, int floor, int price) {\n    jdbc.update(\"insert into room (number, floor, price) values (?, ?, ?)\",\n            number, floor, price);\n}"
+},
+{
+"main": true,
+"code": "try {\n    dao.add(\"101\", 1, 90);\n} catch (DataIntegrityViolationException e) {\n    System.out.println(\"caught \" + e.getClass().getSimpleName());\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The <code>catch</code> block is not reached, because a duplicate key gives a <code>DuplicateKeyException</code>, which is a different branch of the hierarchy."
+},
+{
+"letter": "B",
+"html": "It prints <code>caught DuplicateKeyException</code>."
+},
+{
+"letter": "C",
+"html": "<code>add</code> does not compile without <code>throws SQLException</code>."
+},
+{
+"letter": "D",
+"html": "<code>add</code> needs no <code>throws</code> clause, because Spring's data access exceptions are unchecked."
+},
+{
+"letter": "E",
+"html": "<code>update</code> returns 0 and throws nothing, because no row was inserted."
+}
+],
+"h": "eb4f365ab12489c869605bd89e38650d1190de298a671fb697c4b560039f57a0",
+"solution": {
+"key": "BD",
+"intro": "Spring translates the vendor error code into <code>DuplicateKeyException</code>, a subclass of <code>DataIntegrityViolationException</code>.",
+"why": {
+"A": "<code>DuplicateKeyException</code> extends <code>DataIntegrityViolationException</code>, so the <code>catch</code> matches.",
+"B": "The runtime class is <code>DuplicateKeyException</code>.",
+"C": "The template throws no <code>SQLException</code>, it translates it.",
+"D": "<code>DataAccessException</code> extends <code>RuntimeException</code>.",
+"E": "A constraint violation is an error, not a result of 0 rows."
+}
+}
+},
+{
+"id": "t5",
+"section": "Transactions",
+"choose": 1,
+"html": "<code>main</code> calls <code>book(\"Cleo\")</code> and catches the exception. What do the tables hold afterwards?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class Notifier {\n    // jdbc and constructor left out\n    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void send(String text) {\n        jdbc.update(\"insert into notification (text) values (?)\", text);\n        throw new IllegalStateException(\"mail server down\");\n    }\n}\n\n@Service\npublic class Booking {\n    // jdbc, notifier and constructor left out\n    @Transactional\n    public void book(String guest) {\n        jdbc.update(\"insert into booking (guest) values (?)\", guest);\n        notifier.send(\"welcome \" + guest);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>booking</code>: 1, <code>notification</code>: 0. The failure stays inside the new transaction of <code>send</code>."
+},
+{
+"letter": "B",
+"html": "<code>booking</code>: 0, <code>notification</code>: 1"
+},
+{
+"letter": "C",
+"html": "<code>booking</code>: 1, <code>notification</code>: 1"
+},
+{
+"letter": "D",
+"html": "<code>booking</code>: 0, <code>notification</code>: 0"
+}
+],
+"h": "45d8892ac9878c66da2f51437bcf9554ecab055850be64a909b5792f96547dad",
+"solution": {
+"key": "D",
+"intro": "<code>REQUIRES_NEW</code> gives <code>send</code> a transaction of its own. The exception rolls it back, and then it travels on: it leaves <code>book</code> too and rolls back the outer transaction.",
+"why": {
+"A": "A separate transaction does not stop the exception. <code>book</code> does not catch it, so its own proxy rolls back as well.",
+"B": "The notification belongs to the transaction of <code>send</code>, which the exception rolls back first.",
+"C": "Both methods end with the exception, so neither commits.",
+"D": "Inner transaction rolled back, then the outer one."
+}
+}
+},
+{
+"id": "s6",
+"section": "Spring Boot",
+"choose": 1,
+"html": "<code>application.properties</code> does not mention the cache. <code>application-dev.properties</code> holds <code>hotel.cache.enabled=true</code>. The application is started once without arguments and once with <code>--spring.profiles.active=dev</code>. What does <code>context.containsBean(\"roomCache\")</code> return in the two runs?",
+"blocks": [
+{
+"main": false,
+"code": "@Configuration\npublic class CacheConfig {\n    @Bean\n    @ConditionalOnProperty(name = \"hotel.cache.enabled\", havingValue = \"true\")\n    public RoomCache roomCache() {\n        return new RoomCache();\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>true</code>, then <code>true</code>: Boot reads every properties file in the folder."
+},
+{
+"letter": "B",
+"html": "<code>false</code>, then <code>true</code>"
+},
+{
+"letter": "C",
+"html": "<code>false</code>, then <code>false</code>: conditions are checked before the profile files are read."
+},
+{
+"letter": "D",
+"html": "The first run does not start, because <code>@ConditionalOnProperty</code> needs the property."
+}
+],
+"h": "d7bfbfec36e7680c29ef91779e04164c66a4dd53b6085b5942850b81ed677e96",
+"solution": {
+"key": "B",
+"intro": "<code>application-dev.properties</code> is read only when <code>dev</code> is active. The condition sees the environment with all files that belong to the active profiles.",
+"why": {
+"A": "Profile files are read only for active profiles.",
+"B": "Without <code>dev</code> the key is missing, with <code>dev</code> it is <code>true</code>.",
+"C": "The properties files, profile files included, are loaded before the bean definitions are checked.",
+"D": "A missing property only means that the condition does not match: the bean is left out."
+}
+}
+},
+{
+"id": "j3",
+"section": "JDBC",
+"choose": 1,
+"html": "The <code>room</code> table holds its five starting rows. What does <code>main</code> print?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": true,
+"code": "List<String> labels = jdbc.query(\n        \"select number from room where floor = 2 order by number desc\",\n        (rs, rowNum) -> rowNum + \"=\" + rs.getString(\"number\"));\nSystem.out.println(labels);"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>[0=203, 1=202, 2=201]</code>"
+},
+{
+"letter": "B",
+"html": "<code>[1=203, 2=202, 3=201]</code>"
+},
+{
+"letter": "C",
+"html": "<code>[2=203, 1=202, 0=201]</code>"
+},
+{
+"letter": "D",
+"html": "An <code>IncorrectResultSizeDataAccessException</code> is thrown, because the query returns more than one row."
+}
+],
+"h": "95ac2ef4396988fa01976985f299f18c29046f65cd9e9a6420ffab5aa670159a",
+"solution": {
+"key": "A",
+"intro": "<code>query</code> with a <code>RowMapper</code> returns a list with one element per row. <code>rowNum</code> counts the rows of the result, starting at 0.",
+"why": {
+"A": "Result order 203, 202, 201, numbered from 0.",
+"B": "JDBC column indexes start at 1, but <code>rowNum</code> starts at 0.",
+"C": "<code>rowNum</code> follows the order of the result, which the <code>order by</code> decides, not the order of the rows in the table.",
+"D": "<code>queryForObject</code> (like <code>queryForMap</code>) insists on exactly one row. <code>query</code> returns a list of any length."
+}
+}
+},
+{
+"id": "t3",
+"section": "Transactions",
+"choose": 2,
+"html": "<code>main</code> calls <code>reserve(\"Ann\")</code> and <code>reserveStrict(\"Ben\")</code> and catches both exceptions. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "public class FullyBookedException extends Exception { }\n\n@Service\npublic class Reservations {\n    private final JdbcTemplate jdbc;\n    // constructor sets jdbc\n\n    @Transactional\n    public void reserve(String guest) throws FullyBookedException {\n        jdbc.update(\"insert into booking (guest) values (?)\", guest);\n        throw new FullyBookedException();\n    }\n\n    @Transactional(rollbackFor = FullyBookedException.class)\n    public void reserveStrict(String guest) throws FullyBookedException {\n        jdbc.update(\"insert into booking (guest) values (?)\", guest);\n        throw new FullyBookedException();\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The row of <code>Ann</code> is rolled back: every exception that leaves the method rolls back."
+},
+{
+"letter": "B",
+"html": "The row of <code>Ben</code> stays: <code>rollbackFor</code> works only for runtime exceptions."
+},
+{
+"letter": "C",
+"html": "The row of <code>Ann</code> stays."
+},
+{
+"letter": "D",
+"html": "Both rows stay, because a method that declares <code>throws</code> commits before it throws."
+},
+{
+"letter": "E",
+"html": "The row of <code>Ben</code> is rolled back."
+}
+],
+"h": "4e70069af7b8241cff0bd33822df1a1ff17a243ab1f80b83d84895fac957fdca",
+"solution": {
+"key": "CE",
+"intro": "By default only runtime exceptions and errors roll back. A checked exception commits, unless <code>rollbackFor</code> names it.",
+"why": {
+"A": "<code>FullyBookedException</code> is checked. The default rule commits.",
+"B": "<code>rollbackFor</code> exists exactly for exceptions that would otherwise commit, such as checked ones.",
+"C": "Checked exception, default rule: commit.",
+"D": "The <code>throws</code> clause changes nothing. The rule decides, and <code>reserveStrict</code> rolls back.",
+"E": "<code>rollbackFor = FullyBookedException.class</code>: rollback."
+}
+}
+},
+{
+"id": "d3",
+"section": "JPA and Spring Data",
+"choose": 2,
+"html": "The project uses <code>spring-boot-starter-data-jpa</code>. Room <code>101</code> costs 90, room <code>102</code> costs 100. <code>main</code> calls <code>raise(\"101\")</code> and then <code>raiseWithoutTx(\"102\")</code>. Which two statements are true afterwards?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class PriceService {\n    private final RoomRepository rooms;\n    // constructor sets rooms\n\n    @Transactional\n    public void raise(String number) {\n        Room room = rooms.findById(number).orElseThrow();\n        room.setPrice(room.getPrice() + 20);\n    }\n\n    public void raiseWithoutTx(String number) {\n        Room room = rooms.findById(number).orElseThrow();\n        room.setPrice(room.getPrice() + 20);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "Room <code>101</code> costs 110 in the database, although nobody calls <code>save()</code>."
+},
+{
+"letter": "B",
+"html": "Room <code>101</code> still costs 90, because <code>save()</code> is missing."
+},
+{
+"letter": "C",
+"html": "Room <code>102</code> costs 120 in the database."
+},
+{
+"letter": "D",
+"html": "Room <code>102</code> still costs 100 in the database."
+},
+{
+"letter": "E",
+"html": "<code>raiseWithoutTx</code> throws a <code>TransactionRequiredException</code>, because it changes an entity."
+}
+],
+"h": "fbb3c965b9b1cf872ab7ac06e8f4290669fc9e73fecf38e1f0d6a71100c5ac6d",
+"solution": {
+"key": "AD",
+"intro": "Inside a transaction, the entity returned by <code>findById</code> is managed. At the commit Hibernate compares it with its state at loading time and sends an <code>UPDATE</code> (dirty checking). Without a transaction, <code>findById</code> runs in its own short transaction and returns a detached object (<code>main</code> is no web request, so no open persistence context keeps it managed).",
+"why": {
+"A": "Managed entity, change found at the commit.",
+"B": "A managed entity needs no <code>save()</code>.",
+"C": "The object is detached when <code>setPrice</code> runs. Nobody writes the change.",
+"D": "Only the Java object changed.",
+"E": "Changing a detached object is plain Java. Nothing is thrown."
+}
+}
+},
+{
+"id": "s3",
+"section": "Spring Boot",
+"choose": 1,
+"html": "The application is started with <code>java -jar hotel.jar --spring.profiles.active=summer --hotel.name=Harbour</code>. What is the value of <code>hotel.name</code>?",
+"blocks": [
+{
+"main": false,
+"code": "# application.properties\nhotel.name=Seaside\n\n# application-summer.properties\nhotel.name=Seaside Summer"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>Seaside</code>"
+},
+{
+"letter": "B",
+"html": "<code>Seaside Summer</code>"
+},
+{
+"letter": "C",
+"html": "<code>Harbour</code>"
+},
+{
+"letter": "D",
+"html": "The start fails, because the key is set in more than one place."
+}
+],
+"h": "74c8a79b3fe25b7ca4b5b1d6fdfc21b59c2e3951a3ed83451988caea6bec0fb3",
+"solution": {
+"key": "C",
+"intro": "Command-line arguments beat every properties file. Among the files, the profile file beats the plain one.",
+"why": {
+"A": "The plain file has the lowest rank of the three.",
+"B": "That would be the value without <code>--hotel.name</code>.",
+"C": "Command-line argument.",
+"D": "Several sources for one key are normal. The source with the higher rank wins."
+}
+}
+},
+{
+"id": "t1",
+"section": "Transactions",
+"choose": 1,
+"html": "No class of the application carries <code>@Transactional</code>. There is no room <code>901</code>. How many rows do <code>booking</code> and <code>notification</code> hold afterwards?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class CheckIn {\n    private final JdbcTemplate jdbc;\n\n    public CheckIn(JdbcTemplate jdbc) {\n        this.jdbc = jdbc;\n    }\n\n    public void checkIn(String guest, String room) {\n        jdbc.update(\"insert into booking (guest) values (?)\", guest);\n        Integer found = jdbc.queryForObject(\n                \"select count(*) from room where number = ?\", Integer.class, room);\n        if (found == 0) {\n            throw new IllegalStateException(\"no room \" + room);\n        }\n        jdbc.update(\"insert into notification (text) values (?)\", guest);\n    }\n}"
+},
+{
+"main": true,
+"code": "try {\n    context.getBean(CheckIn.class).checkIn(\"Ann\", \"901\");\n} catch (IllegalStateException e) {\n    System.out.println(e.getMessage());\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>booking</code>: 0, <code>notification</code>: 0. An exception that leaves a <code>@Service</code> method undoes its statements."
+},
+{
+"letter": "B",
+"html": "<code>booking</code>: 1, <code>notification</code>: 0."
+},
+{
+"letter": "C",
+"html": "<code>booking</code>: 0, <code>notification</code>: 0. <code>JdbcTemplate</code> holds the insert back until the method returns normally."
+},
+{
+"letter": "D",
+"html": "<code>booking</code>: 1, <code>notification</code>: 1. The exception is thrown only after both statements."
+}
+],
+"h": "d2b352ca67d492a65ac17b961354b3fb1c259958a80dcbc158c5db725075dcc3",
+"solution": {
+"key": "B",
+"intro": "Without a transaction every statement runs on its own and commits at once (auto-commit).",
+"why": {
+"A": "<code>@Service</code> only makes the class a bean. Without <code>@Transactional</code> nothing is rolled back.",
+"B": "The first insert committed before the exception, the second never ran.",
+"C": "<code>update</code> sends the statement at once and, without a transaction, commits it.",
+"D": "The <code>throw</code> comes before the second <code>update</code>."
+}
+}
+},
+{
+"id": "j7",
+"section": "JDBC",
+"choose": 2,
+"html": "The column is called <code>price</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Repository\npublic class RoomDao {\n    private final JdbcTemplate jdbc;\n\n    public RoomDao(JdbcTemplate jdbc) {\n        this.jdbc = jdbc;\n    }\n\n    public List<Integer> prices() {\n        return jdbc.queryForList(\"select prise from room\", Integer.class);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The context does not start, because Spring checks the SQL of the repository at startup."
+},
+{
+"letter": "B",
+"html": "A call of <code>prices()</code> throws a <code>BadSqlGrammarException</code>."
+},
+{
+"letter": "C",
+"html": "<code>catch (DataAccessException e)</code> around the call catches the exception."
+},
+{
+"letter": "D",
+"html": "A call of <code>prices()</code> returns an empty list."
+},
+{
+"letter": "E",
+"html": "A call of <code>prices()</code> throws the checked <code>SQLSyntaxErrorException</code> of the driver."
+}
+],
+"h": "92fa64beec0a9d99a3123d083f55914d91c2372b9ab94e6ad9d080f5f9d35a44",
+"solution": {
+"key": "BC",
+"intro": "The SQL is a string. The database sees it only when the method runs, and Spring translates the error.",
+"why": {
+"A": "<code>JdbcTemplate</code> does not look at SQL strings at startup. The context starts.",
+"B": "Bad SQL: <code>BadSqlGrammarException</code>.",
+"C": "<code>BadSqlGrammarException</code> is a <code>DataAccessException</code>.",
+"D": "An unknown column is an error, not an empty result.",
+"E": "The driver exception is only the cause. The caller gets the translated, unchecked exception."
+}
+}
+},
+{
+"id": "t7",
+"section": "Transactions",
+"choose": 2,
+"html": "A <code>@Transactional</code> method is called from code that runs without a transaction. With which two <code>propagation</code> settings does the method run in a new transaction?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "<code>REQUIRED</code>"
+},
+{
+"letter": "B",
+"html": "<code>SUPPORTS</code>"
+},
+{
+"letter": "C",
+"html": "<code>MANDATORY</code>"
+},
+{
+"letter": "D",
+"html": "<code>NEVER</code>"
+},
+{
+"letter": "E",
+"html": "<code>REQUIRES_NEW</code>"
+}
+],
+"h": "a9c35707d27bcb53fc1715a88f265e3cb7fef8d74035cb9866db760602e0a786",
+"solution": {
+"key": "AE",
+"intro": "",
+"why": {
+"A": "<code>REQUIRED</code> joins a running transaction and starts one when there is none.",
+"B": "<code>SUPPORTS</code> joins a running transaction, but without one the method runs without a transaction.",
+"C": "<code>MANDATORY</code> needs a running transaction. Without one it throws an <code>IllegalTransactionStateException</code>.",
+"D": "<code>NEVER</code> runs without a transaction, and it throws if one is running.",
+"E": "<code>REQUIRES_NEW</code> always starts a new transaction."
+}
+}
+},
+{
+"id": "s5",
+"section": "Spring Boot",
+"choose": 1,
+"html": "The application uses <code>spring-boot-starter-jdbc</code>. What does <code>main</code> print?",
+"blocks": [
+{
+"main": false,
+"code": "@Configuration\npublic class DbConfig {\n    @Bean\n    public JdbcTemplate reportJdbc(DataSource dataSource) {\n        JdbcTemplate template = new JdbcTemplate(dataSource);\n        template.setMaxRows(100);\n        return template;\n    }\n}"
+},
+{
+"main": true,
+"code": "System.out.println(context.getBeansOfType(JdbcTemplate.class).keySet());"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>[jdbcTemplate, reportJdbc]</code>"
+},
+{
+"letter": "B",
+"html": "<code>[jdbcTemplate]</code>: Boot's bean replaces the one of the application."
+},
+{
+"letter": "C",
+"html": "Nothing: the start fails, because two <code>JdbcTemplate</code> beans exist."
+},
+{
+"letter": "D",
+"html": "<code>[reportJdbc]</code>"
+}
+],
+"h": "cc5006f1d8c4a0f971713d0d55c592cca08a7d9108b47792ccbf5bf80514a7ec",
+"solution": {
+"key": "D",
+"intro": "Boot's <code>JdbcTemplate</code> is created only when the application has none (<code>@ConditionalOnMissingBean</code>). Your configuration is processed first, so Boot backs off.",
+"why": {
+"A": "Boot sees <code>reportJdbc</code> and does not add its own.",
+"B": "It is the other way round: your bean wins, Boot steps back.",
+"C": "There is only one <code>JdbcTemplate</code> bean. Two beans would not fail the start anyway, only an injection by type that cannot choose between them.",
+"D": "Only your bean."
+}
+}
+},
+{
+"id": "j5",
+"section": "JDBC",
+"choose": 1,
+"html": "The <code>room</code> table holds its five starting rows. What does <code>main</code> print?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": true,
+"code": "int total = jdbc.query(\"select price from room where floor = 1 order by number\",\n        rs -> {\n            int sum = 0;\n            while (rs.next()) {\n                sum += rs.getInt(\"price\");\n            }\n            return sum;\n        });\nSystem.out.println(total);"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>190</code>"
+},
+{
+"letter": "B",
+"html": "<code>100</code>"
+},
+{
+"letter": "C",
+"html": "<code>[90, 100]</code>"
+},
+{
+"letter": "D",
+"html": "Nothing: the call does not compile, because the lambda fits both <code>ResultSetExtractor</code> and <code>RowCallbackHandler</code>."
+}
+],
+"h": "8a0b531769ff75690aa846dde3943a6800153c69d0ab18cbb258a862e5e0bad0",
+"solution": {
+"key": "A",
+"intro": "In this <code>query</code> overload a lambda with one parameter that returns a value is a <code>ResultSetExtractor</code> (a <code>RowMapper</code> has two parameters, a <code>RowCallbackHandler</code> returns nothing): the template hands over the whole <code>ResultSet</code> once, and the code moves through the rows itself.",
+"why": {
+"A": "90 + 100.",
+"B": "That would need the template to move to the first row before the call. With an extractor it does not, so the loop sees both rows.",
+"C": "The extractor returns one value for the whole result, here an <code>int</code>, not one element per row.",
+"D": "A block with <code>return sum;</code> cannot be a <code>RowCallbackHandler</code>, whose method returns <code>void</code>. Only one method fits."
+}
+}
+},
+{
+"id": "t4",
+"section": "Transactions",
+"choose": 1,
+"html": "<code>main</code> calls <code>bookAll</code> and catches the exception. How many rows does <code>booking</code> hold afterwards?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class GroupBooking {\n    private final JdbcTemplate jdbc;\n    // constructor sets jdbc\n\n    public void bookAll(List<String> guests) {\n        for (String guest : guests) {\n            bookOne(guest);\n        }\n    }\n\n    @Transactional\n    public void bookOne(String guest) {\n        jdbc.update(\"insert into booking (guest) values (?)\", guest);\n        if (guest.isBlank()) {\n            throw new IllegalArgumentException(\"guest without a name\");\n        }\n    }\n}"
+},
+{
+"main": true,
+"code": "try {\n    context.getBean(GroupBooking.class).bookAll(List.of(\"Ann\", \"\", \"Ben\"));\n} catch (IllegalArgumentException e) {\n    System.out.println(e.getMessage());\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "1: the insert of the empty name is rolled back."
+},
+{
+"letter": "B",
+"html": "0: the exception leaves <code>bookAll</code>, so everything is rolled back."
+},
+{
+"letter": "C",
+"html": "2"
+},
+{
+"letter": "D",
+"html": "3: the loop goes on after the failed guest."
+}
+],
+"h": "2ad357cd8fcadba082974028244e7cf2a36fece7879fe229b1b9ff4825e2e228",
+"solution": {
+"key": "C",
+"intro": "<code>bookAll</code> calls <code>bookOne</code> on <code>this</code>, not through the proxy. So <code>bookOne</code> runs without a transaction, and every insert commits at once.",
+"why": {
+"A": "That would happen if <code>main</code> called <code>bookOne(\"\")</code> directly through the proxy.",
+"B": "<code>bookAll</code> has no <code>@Transactional</code>, and the inner calls never reach the proxy. There is no transaction to roll back.",
+"C": "<code>Ann</code> and the empty name are committed, then the exception ends the loop.",
+"D": "The exception leaves the loop. <code>Ben</code> is never inserted."
+}
+}
+},
+{
+"id": "d2",
+"section": "JPA and Spring Data",
+"choose": 2,
+"html": "The <code>room</code> table holds its five starting rows, and <code>Room.toString()</code> returns the number. <code>rooms</code> is a <code>JpaRepository&lt;Room, String&gt;</code>. Which two statements about the output are true?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": true,
+"code": "Pageable request = PageRequest.of(2, 2, Sort.by(\"price\").descending());\nPage<Room> page = rooms.findAll(request);\nSystem.out.println(page.getContent() + \" \" + page.getNumberOfElements());\nSystem.out.println(page.isLast() + \" \" + page.getTotalElements());"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The content is <code>[]</code>, because a table with five rows has only the pages 1 and 2 of size 2."
+},
+{
+"letter": "B",
+"html": "<code>getNumberOfElements()</code> is 2, the page size."
+},
+{
+"letter": "C",
+"html": "The content is <code>[201]</code>."
+},
+{
+"letter": "D",
+"html": "<code>isLast()</code> is <code>true</code>."
+},
+{
+"letter": "E",
+"html": "<code>getTotalElements()</code> is 1."
+}
+],
+"h": "cbdca2271677e7e316fe4d4fc82ef7afe822176e27e2de88c6665f59bac70f46",
+"solution": {
+"key": "CD",
+"intro": "Pages are counted from 0. By price, highest first: 203, 102, 202, 101, 201. Pages of 2 are <code>[203, 102]</code>, <code>[202, 101]</code> and <code>[201]</code>, and page 2 is the third one.",
+"why": {
+"A": "Page numbers start at 0, so there are pages 0, 1 and 2.",
+"B": "<code>getNumberOfElements()</code> counts the rows on this page: 1.",
+"C": "The cheapest room is left for the last page.",
+"D": "Page 2 is the last of three pages.",
+"E": "<code>getTotalElements()</code> counts all rows of the query: 5."
+}
+}
+},
+{
+"id": "s7",
+"section": "Spring Boot",
+"choose": 1,
+"html": "<code>application.properties</code> holds <code>hotel.breakfast=extra</code> and nothing about the checkout hour. What does <code>describe()</code> return?",
+"blocks": [
+{
+"main": false,
+"code": "@Component\npublic class Desk {\n    @Value(\"${hotel.breakfast:included}\")\n    private String breakfast;\n\n    @Value(\"${hotel.checkout-hour:11}\")\n    private int checkoutHour;\n\n    public String describe() {\n        return breakfast + \" \" + checkoutHour;\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>included 11</code>"
+},
+{
+"letter": "B",
+"html": "<code>extra 11</code>"
+},
+{
+"letter": "C",
+"html": "<code>extra 0</code>"
+},
+{
+"letter": "D",
+"html": "Nothing: the start fails, because <code>hotel.checkout-hour</code> is missing."
+}
+],
+"h": "037626bbf6f8006ddf41b530f2c19e0fc8fc7bf6a49a129669ff1f2037010cf2",
+"solution": {
+"key": "B",
+"intro": "After the colon comes the default. It is used only when the key is missing.",
+"why": {
+"A": "The key <code>hotel.breakfast</code> exists, so its value wins over the default.",
+"B": "<code>extra</code> from the file, 11 as the default.",
+"C": "The default <code>11</code> is converted to <code>int</code>. 0 would be the value of a field that nobody sets.",
+"D": "With a default, a missing key is no error."
+}
+}
+},
+{
+"id": "t8",
+"section": "Transactions",
+"choose": 2,
+"html": "<code>BookingService.book</code> carries <code>@Transactional</code> and inserts one row into <code>booking</code>. Both tests pass. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@SpringBootTest\n@Transactional\nclass BookingServiceTest {\n    @Autowired BookingService service;\n    @Autowired JdbcTemplate jdbc;\n\n    @Test\n    void booksAGuest() {\n        service.book(\"Dora\");\n        assertEquals(1, jdbc.queryForObject(\n                \"select count(*) from booking where guest = 'Dora'\", Integer.class));\n    }\n\n    @Test\n    @Commit\n    void booksAndKeeps() {\n        service.book(\"Emil\");\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "After <code>booksAGuest</code>, the row of <code>Dora</code> is gone."
+},
+{
+"letter": "B",
+"html": "After <code>booksAndKeeps</code>, the row of <code>Emil</code> is still in the database."
+},
+{
+"letter": "C",
+"html": "<code>book</code> has its own <code>@Transactional</code>, so it commits <code>Dora</code> before the test transaction ends."
+},
+{
+"letter": "D",
+"html": "<code>@Transactional</code> on a test class has no effect: test methods always commit."
+},
+{
+"letter": "E",
+"html": "The count in <code>booksAGuest</code> could only be 1 after a commit, so <code>Dora</code> is committed."
+}
+],
+"h": "35d999247387034da80f7fadd181283730c3c0bb602766cf4cd8546dddb50158",
+"solution": {
+"key": "AB",
+"intro": "<code>@Transactional</code> on the test class runs every test method in a transaction that is rolled back at the end. <code>@Commit</code> commits it instead.",
+"why": {
+"A": "Default for test transactions: rollback.",
+"B": "<code>@Commit</code> on the method.",
+"C": "<code>book</code> uses <code>REQUIRED</code> and joins the test transaction.",
+"D": "In a Spring test, <code>@Transactional</code> starts a test transaction, which is rolled back by default.",
+"E": "The count runs in the same transaction and sees the uncommitted row."
+}
+}
+},
+{
+"id": "j6",
+"section": "JDBC",
+"choose": 1,
+"html": "The <code>room</code> table holds its five starting rows. What does <code>main</code> print?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": true,
+"code": "List<Map<String, Object>> rows = jdbc.queryForList(\n        \"select number, price from room where floor = ? order by number\", 1);\nSystem.out.println(rows.size() + \" \" + rows.get(1).get(\"price\"));"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>2 null</code>, because H2 returns the column names in upper case."
+},
+{
+"letter": "B",
+"html": "Nothing: the call does not compile, because <code>queryForList</code> needs the element type as its second argument."
+},
+{
+"letter": "C",
+"html": "<code>4 100</code>, because the list holds one entry per value."
+},
+{
+"letter": "D",
+"html": "<code>2 100</code>"
+}
+],
+"h": "52c5859e096ef7fe6b1c8dbc4208698043d045d57c1016825843bef128ad8b23",
+"solution": {
+"key": "D",
+"intro": "<code>queryForList(sql, args...)</code> returns one map per row, column name to value.",
+"why": {
+"A": "The keys are <code>NUMBER</code> and <code>PRICE</code>, but the map is a <code>LinkedCaseInsensitiveMap</code>: <code>get(\"price\")</code> finds the value.",
+"B": "There is an overload with only SQL and arguments. With an element type it would return a list of single values.",
+"C": "One map per row, two rows on floor 1.",
+"D": "Index 1 is room 102."
+}
+}
+},
+{
+"id": "s1",
+"section": "Spring Boot",
+"choose": 2,
+"html": "A Boot 2.5 project with the parent <code>spring-boot-starter-parent</code> has two dependencies: <code>spring-boot-starter-jdbc</code> and the H2 driver. Which two statements are true?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "The starter also brings Hibernate, so <code>@Entity</code> classes work without another dependency."
+},
+{
+"letter": "B",
+"html": "The starter brings <code>spring-jdbc</code>, and Boot creates a <code>JdbcTemplate</code> bean."
+},
+{
+"letter": "C",
+"html": "The starter brings an embedded Tomcat, because every Boot starter needs a server."
+},
+{
+"letter": "D",
+"html": "The H2 dependency needs a <code>&lt;version&gt;</code>, because only starters are managed by Boot."
+},
+{
+"letter": "E",
+"html": "The starter brings the HikariCP connection pool, and the auto-configured <code>DataSource</code> is a <code>HikariDataSource</code>."
+}
+],
+"h": "ff72b23d51dc5353b4053aa7db0f972ca6346d2570426cc9680c5805b3cc55ac",
+"solution": {
+"key": "BE",
+"intro": "<code>spring-boot-starter-jdbc</code> brings <code>spring-jdbc</code> and HikariCP. With a driver on the classpath Boot creates a <code>DataSource</code> and a <code>JdbcTemplate</code>.",
+"why": {
+"A": "Hibernate comes with <code>spring-boot-starter-data-jpa</code>, not with the JDBC starter.",
+"B": "<code>JdbcTemplate</code> is on the classpath, and Boot creates the bean.",
+"C": "Tomcat comes with <code>spring-boot-starter-web</code>. A JDBC application runs without a server.",
+"D": "The Boot parent manages the versions of many libraries, the H2 driver among them.",
+"E": "Hikari is Boot's default pool."
+}
+}
+},
+{
+"id": "t6",
+"section": "Transactions",
+"choose": 2,
+"html": "<code>main</code> calls <code>addRoom(\"301\", -5)</code> and prints the class of any exception that reaches it. In version 1, <code>check</code> has no <code>@Transactional</code>. In version 2, <code>check</code> carries <code>@Transactional</code> as shown. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class PriceCheck {\n    @Transactional            // only in version 2\n    public void check(int price) {\n        if (price <= 0) {\n            throw new IllegalArgumentException(\"price must be positive\");\n        }\n    }\n}\n\n@Service\npublic class RoomService {\n    // jdbc, priceCheck and constructor left out\n    @Transactional\n    public void addRoom(String number, int price) {\n        jdbc.update(\"insert into room (number, floor, price) values (?, 3, ?)\",\n                number, price);\n        try {\n            priceCheck.check(price);\n        } catch (IllegalArgumentException e) {\n            System.out.println(\"ignored\");\n        }\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "Version 1: room 301 is stored, and no exception reaches <code>main</code>."
+},
+{
+"letter": "B",
+"html": "Version 1: room 301 is not stored, because the exception passed through a bean inside the transaction."
+},
+{
+"letter": "C",
+"html": "Version 2: room 301 is stored, and no exception reaches <code>main</code>, because <code>addRoom</code> catches the exception."
+},
+{
+"letter": "D",
+"html": "Version 2: an <code>UnexpectedRollbackException</code> reaches <code>main</code>, and room 301 is not stored."
+},
+{
+"letter": "E",
+"html": "Version 2: room 301 is not stored, and no exception reaches <code>main</code>."
+}
+],
+"h": "989b0679fa680ef94bec56799cf0916941399dc13916bfeb8658584c25afc166",
+"solution": {
+"key": "AD",
+"intro": "In version 2, <code>check</code> joins the transaction of <code>addRoom</code>. When the exception leaves <code>check</code>, its proxy marks the shared transaction as rollback-only. <code>addRoom</code> returns normally and expects a commit, so Spring rolls back and tells the caller.",
+"why": {
+"A": "Without <code>@Transactional</code>, <code>check</code> has no transaction proxy. The exception is plain Java, caught, and <code>addRoom</code> commits.",
+"B": "Here only the transaction proxy of <code>check</code> could mark the transaction. Without that proxy the caught exception does not trigger a rollback.",
+"C": "Catching the exception does not remove the rollback-only mark.",
+"D": "Marked by <code>check</code>, rolled back at the end of <code>addRoom</code>, reported to the caller.",
+"E": "Spring does not roll back silently when the caller expects a commit. It throws <code>UnexpectedRollbackException</code>."
+}
+}
+},
+{
+"id": "d5",
+"section": "JPA and Spring Data",
+"choose": 1,
+"html": "The project uses <code>spring-boot-starter-data-jpa</code>, and the <code>room</code> table holds its five starting rows. <code>main</code> calls <code>openWing()</code> and catches the exception. How many rows does the table hold afterwards?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": false,
+"code": "@Service\npublic class WingService {\n    private final RoomRepository rooms;\n    // constructor sets rooms\n\n    public void openWing() {\n        rooms.save(new Room(\"301\", 3, 150));\n        rooms.save(new Room(\"302\", 3, 150));\n        throw new IllegalStateException(\"price list missing\");\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "7"
+},
+{
+"letter": "B",
+"html": "5: the exception rolls back everything the service did."
+},
+{
+"letter": "C",
+"html": "5: <code>save()</code> only writes at the next flush, and the exception comes first."
+},
+{
+"letter": "D",
+"html": "Nothing: the start fails, because a service that calls a repository needs <code>@Transactional</code>."
+}
+],
+"h": "2d14dbdeaae32c00934ebe61e9a9bd3958d6f6296258a09be56ffff9de745459",
+"solution": {
+"key": "A",
+"intro": "<code>openWing</code> has no transaction. Every <code>save()</code> call is a method of <code>SimpleJpaRepository</code> with its own <code>@Transactional</code>, so each one commits when it returns.",
+"why": {
+"A": "Two committed rows more.",
+"B": "There is no transaction around the service method that could be rolled back.",
+"C": "Each <code>save()</code> ends its own transaction, and the commit flushes.",
+"D": "A service may call a repository without a transaction of its own."
+}
+}
+},
+{
+"id": "t10",
+"section": "Transactions",
+"choose": 1,
+"html": "<code>tx</code> is the <code>TransactionTemplate</code> that Boot creates. <code>booking</code> is empty. What does <code>main</code> print?",
+"blocks": [
+{
+"main": true,
+"code": "Integer inside = tx.execute(status -> {\n    jdbc.update(\"insert into booking (guest) values (?)\", \"Cleo\");\n    status.setRollbackOnly();\n    return jdbc.queryForObject(\"select count(*) from booking\", Integer.class);\n});\nInteger after = jdbc.queryForObject(\"select count(*) from booking\", Integer.class);\nSystem.out.println(inside + \" \" + after);"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>0 0</code>"
+},
+{
+"letter": "B",
+"html": "<code>1 1</code>"
+},
+{
+"letter": "C",
+"html": "<code>1 0</code>"
+},
+{
+"letter": "D",
+"html": "Nothing: <code>setRollbackOnly()</code> throws, because the callback is still running."
+}
+],
+"h": "812250ae66d13ab3961d87da262a460c9277ad77d4c3e4f29f9300c2c3b4c743",
+"solution": {
+"key": "C",
+"intro": "<code>setRollbackOnly()</code> only marks the transaction. The callback goes on, and the template rolls back when the callback has returned.",
+"why": {
+"A": "The mark does not undo the insert at once. Inside the transaction the count still sees the row.",
+"B": "Without an exception the template would commit, but the mark makes it roll back.",
+"C": "1 inside the transaction, 0 after the rollback.",
+"D": "Marking the transaction inside the callback is exactly what the method is for."
+}
+}
+},
+{
+"id": "s8",
+"section": "Spring Boot",
+"choose": 2,
+"html": "Which two statements about auto-configuration in Spring Boot 2.5 are true?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "An auto-configuration class must be in the package of the main class or below it, otherwise Boot does not find it."
+},
+{
+"letter": "B",
+"html": "Starting with <code>--debug</code> switches auto-configuration off, so you can see what your own configuration does."
+},
+{
+"letter": "C",
+"html": "Boot finds the auto-configuration classes through the key <code>EnableAutoConfiguration</code> in <code>META-INF/spring.factories</code>."
+},
+{
+"letter": "D",
+"html": "Auto-configuration is processed before your own configuration, so your beans replace Boot's beans afterwards."
+},
+{
+"letter": "E",
+"html": "An auto-configured bean with <code>@ConditionalOnMissingBean</code> is left out when your configuration declares a bean of that type."
+}
+],
+"h": "ef1d54f8bb86483f0857a64626dd22ba2cb5b56a4dbdaa54767cdb0698f708da",
+"solution": {
+"key": "CE",
+"intro": "",
+"why": {
+"A": "Auto-configuration classes are found through <code>spring.factories</code>, not by scanning. They usually live in library jars.",
+"B": "<code>--debug</code> prints the condition evaluation report. Auto-configuration still runs.",
+"C": "Boot 2.5 reads the candidates from that key.",
+"D": "Your configuration is processed first. That is why the conditions of the auto-configuration can see your beans.",
+"E": "That is how Boot backs off."
+}
+}
+},
+{
+"id": "d4",
+"section": "JPA and Spring Data",
+"choose": 2,
+"html": "A Boot 2.5 project has <code>spring-boot-starter-data-jpa</code>, the H2 driver, one <code>@Entity</code> class <code>Room</code> in the package of the main class and an empty <code>application.properties</code>. Which two statements are true?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "Boot creates a <code>DataSourceTransactionManager</code> and a <code>JpaTransactionManager</code>, one for each technology."
+},
+{
+"letter": "B",
+"html": "Boot creates a <code>JpaTransactionManager</code>."
+},
+{
+"letter": "C",
+"html": "The repositories work only if a configuration class carries <code>@EnableJpaRepositories</code>."
+},
+{
+"letter": "D",
+"html": "Hibernate creates the table for <code>Room</code> at the start, because the database is embedded."
+},
+{
+"letter": "E",
+"html": "The entity class has to be listed in <code>application.properties</code>, otherwise Hibernate does not know it."
+}
+],
+"h": "cf278018795f160bdd773a16c5adece3e7997d76b7a70140f4541793e480e667",
+"solution": {
+"key": "BD",
+"intro": "",
+"why": {
+"A": "Boot creates exactly one transaction manager. The <code>JpaTransactionManager</code> also covers JDBC calls on the same <code>DataSource</code>.",
+"B": "With JPA on the classpath, Boot's manager is a <code>JpaTransactionManager</code>.",
+"C": "Boot switches the repositories on itself, for the package of the main class and below.",
+"D": "For an embedded database without Flyway or Liquibase the default of <code>spring.jpa.hibernate.ddl-auto</code> is <code>create-drop</code>.",
+"E": "Boot scans for entities in the package of the main class and below."
+}
+}
+}
+];
+const ASSUMPTIONS = `
+  <p>Unless a question says otherwise: a Spring Boot 2.5 application (Spring 5.3, Java 17) with <code>spring-boot-starter-jdbc</code>
+  and an embedded H2 database. In the block marked <code>main</code>, <code>context</code> is the context that
+  <code>SpringApplication.run</code> returned, and <code>jdbc</code> is the <code>JdbcTemplate</code> that Boot created.
+  Imports, package lines, getters and setters are left out, and everything outside the code shown is configured without errors.</p>
+  <p>The tables: <code>room</code> has the columns <code>number</code> (the primary key), <code>floor</code> and <code>price</code>.
+  <code>booking</code> has <code>id</code> and <code>guest</code>, <code>notification</code> has <code>id</code> and <code>text</code>,
+  both with generated ids.</p>
+  <p>No profile is active, and there are no other properties, constraints or surrounding transactions than the question shows.
+  <code>main</code> calls the beans it gets from <code>context</code>, that is, through their proxies.</p>
+  <p>Each question starts with a fresh application and database: <code>room</code> holds its five starting rows, and the other two tables are empty.
+  The questions that depend on these rows show them again.</p>
+  <table class="review" style="max-width:360px"><tr><th>number</th><th>floor</th><th>price</th></tr>
+  <tr><td>101</td><td>1</td><td>90</td></tr><tr><td>102</td><td>1</td><td>100</td></tr><tr><td>201</td><td>2</td><td>85</td></tr>
+  <tr><td>202</td><td>2</td><td>95</td></tr><tr><td>203</td><td>2</td><td>110</td></tr></table>`;
+
+const ROOMTABLE = `<div class="small" style="margin-top:4px">Table <code>room</code>, the five starting rows</div>
+  <table class="review roomtable"><tr><th>number</th><th>floor</th><th>price</th></tr>
+  <tr><td>101</td><td>1</td><td>90</td></tr><tr><td>102</td><td>1</td><td>100</td></tr><tr><td>201</td><td>2</td><td>85</td></tr>
+  <tr><td>202</td><td>2</td><td>95</td></tr><tr><td>203</td><td>2</td><td>110</td></tr></table>`;
+
+function escapeHtml(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+let h = `<h1>Mock Exam Day 2: solution</h1>
+  <p class="sub">Every question with the right answer and why each option is right or wrong.</p>
+  <details><summary>Assumptions for all questions</summary><div class="box">${ASSUMPTIONS}</div></details>
+  <div class="jump">${QUESTIONS.map((q, i) => `<a href="#q${i + 1}">${i + 1}</a>`).join("")}</div>`;
+QUESTIONS.forEach((q, i) => {
+  const key = q.solution.key;
+  h += `<div class="q" id="q${i + 1}"><div class="qhead"><span>Question ${i + 1}</span><span>${q.section}</span></div>`;
+  h += `<p class="qtext">${q.html} <span class="choose">${q.choose === 2 ? "(Choose two.)" : "(Choose one.)"}</span></p>`;
+  for (const b of q.blocks) h += b.roomtable ? ROOMTABLE : `<div class="code${b.main ? " main" : ""}"><pre>${escapeHtml(b.code)}</pre></div>`;
+  h += `<div class="options">`;
+  for (const o of q.options) {
+    const right = key.includes(o.letter);
+    h += `<div class="opt${right ? " right" : ""}"><span class="mark">${right ? "&#10003;" : ""}</span><span class="l">${o.letter}.</span><span>${o.html}</span></div>`;
+  }
+  h += `</div><div class="explain"><h3>Answer ${key.split("").join(", ")}</h3>${q.solution.intro ? `<p style="margin:0 0 6px">${q.solution.intro}</p>` : ""}`;
+  for (const o of q.options) {
+    const right = key.includes(o.letter), why = q.solution.why[o.letter] || "";
+    h += `<div class="why ${right ? "yes" : "nope"}"><span class="s">${right ? "&#10003;" : "&#10007;"}</span><b>${o.letter}</b><span>${why}</span></div>`;
+  }
+  h += `</div></div>`;
+});
+document.getElementById("page").innerHTML = h;
+</script>
+</body>
+</html>
