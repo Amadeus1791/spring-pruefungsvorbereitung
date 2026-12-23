@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Professional 2V0-72.22: Mock Exam Days 1 and 2, solution</title>
+<style>
+  :root { --ink:#1b1f24; --label:#5a6472; --hair:#d5dbe3; --bar:#2b3038; --soft:#f3f5f8; --sel:#e6ebf2; --accent:#8a1c2b; --good:#1e7a4f; --bad:#b0413a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; font-size:16px; display:flex; flex-direction:column; }
+  code, pre { font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size:0.92em; }
+  header { background:var(--bar); color:#fff; display:flex; align-items:center; gap:24px; padding:10px 24px; flex:none; }
+  header .title { font-weight:600; flex:1; }
+  header .count, header .time { font-variant-numeric:tabular-nums; }
+  header .time.low { color:#ffb4ab; font-weight:600; }
+  main { flex:1; overflow:auto; padding:28px 24px 40px; }
+  .page { max-width:960px; margin:0 auto; }
+  footer { flex:none; border-top:1px solid var(--hair); background:var(--soft); display:flex; align-items:center; gap:10px; padding:10px 24px; }
+  footer .spacer { flex:1; }
+  button { font:inherit; padding:8px 18px; border:1px solid #9aa3af; background:#fff; color:var(--ink); border-radius:3px; cursor:pointer; }
+  button:hover { background:var(--sel); }
+  button.primary { background:var(--bar); color:#fff; border-color:var(--bar); }
+  button.primary:hover { background:#3d434d; }
+  button:disabled { opacity:0.4; cursor:default; }
+  label.mark { display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:19px; margin:28px 0 10px; }
+  .sub { color:var(--label); margin:0 0 20px; }
+  .rules li { margin:6px 0; line-height:1.45; }
+  .qhead { color:var(--label); font-size:14px; margin-bottom:10px; display:flex; gap:16px; }
+  .qhead .marked { color:var(--accent); font-weight:600; }
+  .qtext { font-size:17px; line-height:1.5; margin:0 0 14px; }
+  .choose { font-style:italic; color:var(--label); white-space:nowrap; }
+  .code { position:relative; border-left:2px solid #8b939e; background:#fafbfc; padding:10px 16px; margin:12px 0; overflow-x:auto; }
+  .code pre { margin:0; line-height:1.45; }
+  .code.main { padding-top:24px; }
+  .code.main::before { content:"main"; position:absolute; top:5px; left:16px; font-family:"SF Mono", Menlo, Consolas, monospace; font-size:12px; color:var(--label); }
+  .options { margin-top:18px; border-top:1px solid var(--hair); }
+  .opt { display:flex; gap:12px; align-items:flex-start; padding:11px 10px; border-bottom:1px solid var(--hair); cursor:pointer; line-height:1.45; }
+  .opt:hover { background:var(--soft); }
+  .opt.on { background:var(--sel); }
+  .opt input { pointer-events:none; margin-top:4px; width:17px; height:17px; flex:none; cursor:pointer; }
+  .opt .l { font-weight:600; width:22px; flex:none; }
+  .opt.locked { cursor:default; }
+  .opt.locked:hover { background:transparent; }
+  .opt.locked.on { background:var(--sel); }
+  .hint { color:var(--bad); font-size:14px; min-height:20px; margin-top:8px; }
+  table.review { border-collapse:collapse; width:100%; margin-top:8px; }
+  table.review th, table.review td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--hair); }
+  table.review th { font-size:14px; color:var(--label); font-weight:600; }
+  table.review tr.row { cursor:pointer; }
+  table.review tr.row:hover { background:var(--soft); }
+  .st-un { color:var(--bad); }
+  .st-mark { color:var(--accent); font-weight:600; }
+  .ok { color:var(--good); font-weight:600; }
+  .no { color:var(--bad); font-weight:600; }
+  .reviewbar { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 4px; }
+  .box { border:1px solid var(--hair); background:var(--soft); padding:14px 18px; margin:16px 0; line-height:1.5; }
+  .score { font-size:44px; font-weight:700; margin:8px 0; }
+  .verdict { font-size:22px; font-weight:700; }
+  .verdict.pass { color:var(--good); }
+  .verdict.fail { color:var(--bad); }
+  .dialog { position:fixed; inset:0; background:rgba(20,24,30,0.45); display:none; align-items:center; justify-content:center; padding:20px; }
+  .dialog.show { display:flex; }
+  .dialog .panel { background:#fff; max-width:720px; width:100%; max-height:85vh; overflow:auto; padding:22px 26px; border-radius:4px; box-shadow:0 10px 40px rgba(0,0,0,0.25); }
+  .dialog .actions { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+  input[type=text] { font:inherit; padding:7px 10px; border:1px solid #9aa3af; border-radius:3px; width:280px; }
+  .small { font-size:14px; color:var(--label); }
+  table.roomtable { width:auto; margin:4px 0 10px; font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; }
+  table.roomtable th, table.roomtable td { padding:3px 22px 3px 0; }
+
+  body { display:block; }
+  header { position:sticky; top:0; z-index:2; }
+  main { overflow:visible; }
+  .jump { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 6px; }
+  .jump a { display:inline-block; min-width:34px; text-align:center; padding:4px 0; border:1px solid var(--hair); color:var(--ink); text-decoration:none; font-size:14px; }
+  .jump a:hover { background:var(--sel); }
+  .q { border-top:2px solid var(--bar); padding-top:16px; margin-top:34px; scroll-margin-top:60px; }
+  .opt { cursor:default; }
+  .opt:hover { background:transparent; }
+  .opt.right { background:#eaf5ef; }
+  .opt .mark { width:22px; flex:none; font-weight:700; }
+  .opt.right .mark, .opt.right .l { color:var(--good); }
+  .explain { border-left:3px solid var(--good); background:#f4faf6; padding:12px 16px; margin:14px 0 0; line-height:1.5; }
+  .explain h3 { margin:0 0 6px; font-size:16px; color:var(--good); }
+  .explain .why { display:flex; gap:10px; margin-top:6px; }
+  .explain .why b { width:18px; flex:none; }
+  .explain .why .s { width:16px; flex:none; font-weight:700; }
+  .explain .why.yes .s { color:var(--good); }
+  .explain .why.nope .s { color:var(--bad); }
+  details summary { cursor:pointer; font-weight:600; margin:10px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">Spring Professional 2V0-72.22 &middot; Mock Exam Days 1 and 2 &middot; Solution</div>
+</header>
+<main><div class="page" id="page"></div></main>
+<script>
+"use strict";
+const QUESTIONS = [
+{
+"id": "b17",
+"section": "AOP",
+"choose": 1,
+"html": "<code>@EnableAspectJAutoProxy</code> is active. <code>transfer()</code> prints <code>method</code>. What is printed for one call of <code>transfer()</code>?",
+"blocks": [
+{
+"main": false,
+"code": "@Aspect @Component @Order(1)\npublic class AuditAspect {\n    @AfterReturning(\"execution(* *..TransferService.*(..))\")\n    public void audit() { System.out.println(\"audit\"); }\n}\n\n@Aspect @Component @Order(2)\npublic class TimingAspect {\n    @Around(\"execution(* *..TransferService.*(..))\")\n    public Object time(ProceedingJoinPoint pjp)\n            throws Throwable {\n        System.out.println(\"t in\");\n        Object result = pjp.proceed();\n        System.out.println(\"t out\");\n        return result;\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>audit</code>, <code>t in</code>, <code>method</code>, <code>t out</code>"
+},
+{
+"letter": "B",
+"html": "<code>t in</code>, <code>method</code>, <code>audit</code>, <code>t out</code>"
+},
+{
+"letter": "C",
+"html": "<code>t in</code>, <code>method</code>, <code>t out</code>, <code>audit</code>"
+},
+{
+"letter": "D",
+"html": "The start fails: <code>@Order</code> needs <code>Ordered</code>."
+}
+],
+"h": "904cfa4718cbe1b6f5870fcf6cb22bbc6ab6abb7ceabe151d0ac7a68ca6f5cfe",
+"solution": {
+"key": "C",
+"intro": "The aspect with the lower <code>@Order</code> value is the outer one: it is first on the way in and last on the way out.",
+"why": {
+"A": "<code>@AfterReturning</code> runs after the method returns, never before it.",
+"B": "<code>AuditAspect</code> is outside <code>TimingAspect</code>: its advice runs only after <code>TimingAspect</code> has finished.",
+"C": "The outer <code>AuditAspect</code> sees the return last, after <code>t out</code>.",
+"D": "<code>@Order</code> on the aspect class is enough. <code>Ordered</code> is the alternative, not a requirement."
+}
+}
+},
+{
+"id": "t14",
+"section": "Transactions",
+"choose": 2,
+"html": "<code>LoanService.lend</code> carries <code>@Transactional</code> and inserts one row into <code>loan</code>. The test methods run in the order given by <code>@Order</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@SpringBootTest\n@TestMethodOrder(MethodOrderer.OrderAnnotation.class)\nclass LoanServiceTest {\n    @Autowired private LoanService service;\n    @Autowired private JdbcTemplate jdbc;\n\n    @Test @Order(1)\n    void lends() {\n        service.lend(\"Ann\");\n        assertEquals(1, JdbcTestUtils.countRowsInTable(jdbc, \"loan\"));\n    }\n\n    @Test @Order(2)\n    void startsEmpty() {\n        assertEquals(0, JdbcTestUtils.countRowsInTable(jdbc, \"loan\"));\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>startsEmpty</code> fails: it finds the row of <code>lends</code>."
+},
+{
+"letter": "B",
+"html": "Both tests pass: a <code>@SpringBootTest</code> rolls back each test."
+},
+{
+"letter": "C",
+"html": "<code>lends</code> fails, because <code>lend</code> needs a test transaction."
+},
+{
+"letter": "D",
+"html": "Both tests pass: <code>lend</code> rolls back in a test."
+},
+{
+"letter": "E",
+"html": "With <code>@Transactional</code> on the test class, both tests pass."
+}
+],
+"h": "289a9e5e809a900214a1a7e04f0d243d055c05a1d81be177c15e11747979f039",
+"solution": {
+"key": "AE",
+"intro": "Only a test transaction is rolled back after the test method. It needs <code>@Transactional</code> on the test class or method. <code>@SpringBootTest</code> alone starts none.",
+"why": {
+"A": "<code>lend</code> commits its own transaction, the row stays, and the second test counts 1.",
+"B": "<code>@SpringBootTest</code> starts the context, not a transaction.",
+"C": "<code>lend</code> starts its own transaction and works without a test transaction.",
+"D": "The service transaction commits as in production.",
+"E": "Then each test method runs in a test transaction, <code>lend</code> joins it, and the row is rolled back after <code>lends</code>."
+}
+}
+},
+{
+"id": "c5",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "<code>main</code> creates the context with <code>PdfExporter</code>, <code>CsvExporter</code> and <code>ExportDesk</code>, in this order. What does <code>names()</code> return?",
+"blocks": [
+{
+"main": false,
+"code": "public interface Exporter { }\n\n@Component(\"pdf\")\npublic class PdfExporter implements Exporter { }\n\n@Component\npublic class CsvExporter implements Exporter { }\n\n@Component\npublic class ExportDesk {\n    private final Map<String, Exporter> exporters;\n\n    public ExportDesk(Map<String, Exporter> exporters) {\n        this.exporters = exporters;\n    }\n\n    public Set<String> names() { return exporters.keySet(); }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>[PdfExporter, CsvExporter]</code>"
+},
+{
+"letter": "B",
+"html": "<code>[pdfExporter, csvExporter]</code>"
+},
+{
+"letter": "C",
+"html": "Nothing: the start fails."
+},
+{
+"letter": "D",
+"html": "<code>[pdf, csvExporter]</code>"
+}
+],
+"h": "000ef2069f030805b7c5bd70f4f9ef6b0c8edb81f3b7973cb1dc6bd8c75887f6",
+"solution": {
+"key": "D",
+"intro": "A <code>Map&lt;String, Exporter&gt;</code> at an injection point receives every bean of the type, keyed by bean name.",
+"why": {
+"A": "The keys are bean names, not class names.",
+"B": "<code>PdfExporter</code> has the explicit name <code>pdf</code>. Only <code>CsvExporter</code> gets the default name.",
+"C": "Spring fills a <code>Map</code> like a <code>List</code>, in a constructor as well as in a field.",
+"D": "<code>pdf</code> is the explicit name, <code>csvExporter</code> the default name: the class name with a lower-case first letter."
+}
+}
+},
+{
+"id": "s12",
+"section": "Spring Boot",
+"choose": 2,
+"html": "The application has no beans of its own. <code>application.properties</code> holds this one line. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "spring.autoconfigure.exclude=\\\n    org.springframework.boot.autoconfigure.jdbc.JdbcTemplateAutoConfiguration"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The start fails: an excluded class must also leave the classpath."
+},
+{
+"letter": "B",
+"html": "A <code>DataSource</code> bean exists, and so does a transaction manager."
+},
+{
+"letter": "C",
+"html": "No <code>DataSource</code> bean exists."
+},
+{
+"letter": "D",
+"html": "A <code>JdbcTemplate</code> bean exists."
+},
+{
+"letter": "E",
+"html": "If a bean of the application injected a <code>JdbcTemplate</code>, the start would fail."
+}
+],
+"h": "3c0235c3bc769c069246cd8203697fb88beedf5544f4ecec519b62cd135ad986",
+"solution": {
+"key": "BE",
+"intro": "The property removes exactly the auto-configurations it names. The others still run.",
+"why": {
+"A": "An exclusion only stops the class from being used as an auto-configuration. It stays on the classpath.",
+"B": "<code>DataSourceAutoConfiguration</code> is not excluded and creates the <code>DataSource</code>, and the transaction manager exists as well.",
+"C": "Only <code>JdbcTemplateAutoConfiguration</code> is excluded.",
+"D": "The property works on its own: there is no <code>JdbcTemplate</code> bean.",
+"E": "Nobody creates a <code>JdbcTemplate</code>, so the injection finds no bean: <code>NoSuchBeanDefinitionException</code>."
+}
+}
+},
+{
+"id": "d8",
+"section": "JPA and Spring Data",
+"choose": 2,
+"html": "The project uses <code>spring-boot-starter-data-jpa</code>. <code>Book</code> maps <code>title</code> with <code>@Column(nullable = false)</code>. <code>main</code> calls <code>importAll(Arrays.asList(\"Ada\", null))</code>, then <code>importEach(Arrays.asList(\"Bea\", null))</code>, and catches both exceptions. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class ImportService {\n    private final BookRepository books;\n    // constructor sets books\n\n    @Transactional\n    public void importAll(List<String> titles) {\n        for (String title : titles) {\n            books.save(new Book(title, \"Unknown\", 1));\n        }\n    }\n\n    public void importEach(List<String> titles) {\n        for (String title : titles) {\n            books.save(new Book(title, \"Unknown\", 1));\n        }\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>importAll</code> adds no row: the exception also rolls back <code>Ada</code>."
+},
+{
+"letter": "B",
+"html": "<code>importAll</code> keeps <code>Ada</code>."
+},
+{
+"letter": "C",
+"html": "<code>importEach</code> adds no row: the loop runs in one transaction."
+},
+{
+"letter": "D",
+"html": "<code>importEach</code> keeps <code>Bea</code>: each <code>save()</code> commits on its own."
+},
+{
+"letter": "E",
+"html": "Neither call throws an exception."
+}
+],
+"h": "bfafd3289d1dda958129c55c614f460de86b8b4e4e5938f7af09ca44361ba678",
+"solution": {
+"key": "AD",
+"intro": "<code>save()</code> joins a running transaction. Without one it runs in a transaction of its own. The <code>null</code> title makes the second <code>save()</code> throw a <code>DataIntegrityViolationException</code>.",
+"why": {
+"A": "Both <code>save()</code> calls join the transaction of <code>importAll</code>, and the exception rolls back <code>Ada</code> too.",
+"B": "Inside <code>importAll</code> the <code>save()</code> calls do not commit on their own. They join the method's transaction.",
+"C": "<code>importEach</code> has no <code>@Transactional</code>: each <code>save()</code> commits separately.",
+"D": "The first <code>save()</code> has committed <code>Bea</code> before the second one fails.",
+"E": "Hibernate checks <code>nullable = false</code> and throws. Spring translates it into a <code>DataIntegrityViolationException</code>."
+}
+}
+},
+{
+"id": "c2",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "<code>main</code> creates the context with <code>AppConfig</code>, which scans these classes. What does <code>main</code> print?",
+"blocks": [
+{
+"main": false,
+"code": "public interface Greeting { String text(); }\n\n@Component(\"welcome\")\npublic class Welcome implements Greeting {\n    public String text() { return \"welcome\"; }\n}\n\n@Component\npublic class Shouter implements BeanPostProcessor {\n    @Override\n    public Object postProcessAfterInitialization(Object bean, String name) {\n        if (bean instanceof Greeting) {\n            Greeting original = (Greeting) bean;\n            return (Greeting) () -> original.text().toUpperCase();\n        }\n        return bean;\n    }\n}"
+},
+{
+"main": true,
+"code": "System.out.println(context.getBean(Greeting.class).text());\nSystem.out.println(context.getBean(\"welcome\") instanceof Welcome);"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>WELCOME</code>, then <code>false</code>"
+},
+{
+"letter": "B",
+"html": "<code>welcome</code>, then <code>true</code>"
+},
+{
+"letter": "C",
+"html": "<code>WELCOME</code>, then <code>true</code>"
+},
+{
+"letter": "D",
+"html": "Nothing: the start fails."
+}
+],
+"h": "ce26652f74693288399361dfaedcec3c3eb2a6c6d25996b2acc458da0722f64a",
+"solution": {
+"key": "A",
+"intro": "What <code>postProcessAfterInitialization</code> returns becomes the bean. This is how Spring puts a proxy in place of the original object.",
+"why": {
+"A": "The bean <code>welcome</code> is now the lambda, which calls the original and shouts. The lambda is no <code>Welcome</code>.",
+"B": "<code>Shouter</code> is a bean of the context, so it processes <code>welcome</code>.",
+"C": "<code>getBean(\"welcome\")</code> returns the replacement, a lambda that only implements <code>Greeting</code>.",
+"D": "A post-processor may return another object. Spring uses that object from then on."
+}
+}
+},
+{
+"id": "t12",
+"section": "Transactions",
+"choose": 2,
+"html": "In version 1 the method has <code>Propagation.SUPPORTS</code>, in version 2 <code>Propagation.REQUIRED</code>. In each version <code>main</code> calls <code>lendTwo(\"Ann\", null)</code> on a fresh database and catches the exception. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Transactional(propagation = Propagation.SUPPORTS)   // version 2: REQUIRED\npublic void lendTwo(String first, String second) {\n    jdbc.update(\"insert into loan (member) values (?)\", first);\n    if (second == null) {\n        throw new IllegalArgumentException(\"no second member\");\n    }\n    jdbc.update(\"insert into loan (member) values (?)\", second);\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "Version 1: the call throws an <code>IllegalTransactionStateException</code>."
+},
+{
+"letter": "B",
+"html": "Version 1: <code>loan</code> holds <code>Ann</code>."
+},
+{
+"letter": "C",
+"html": "Version 2: <code>loan</code> holds <code>Ann</code>."
+},
+{
+"letter": "D",
+"html": "Version 2: <code>loan</code> is empty."
+},
+{
+"letter": "E",
+"html": "In both versions <code>loan</code> is empty."
+}
+],
+"h": "1ee819187231679218e7103ee1136dfb0a027ff838f632ac2ee2f90c65f582c9",
+"solution": {
+"key": "BD",
+"intro": "<code>SUPPORTS</code> joins a running transaction and otherwise runs without one. <code>REQUIRED</code> starts a transaction when none is running.",
+"why": {
+"A": "That is <code>MANDATORY</code>. <code>SUPPORTS</code> accepts the missing transaction.",
+"B": "Without a transaction each statement commits on its own, so the first insert stays.",
+"C": "<code>REQUIRED</code> starts a transaction, and the <code>IllegalArgumentException</code> rolls it back.",
+"D": "The insert and the exception happen in the same transaction, which rolls back.",
+"E": "A rollback needs a transaction. In version 1 there is none."
+}
+}
+},
+{
+"id": "b03",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "<code>main</code> creates the context with <code>AlphaConfig</code> and <code>BetaSource</code>, in this order. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "# alpha.properties\nbank.name=Alpha\nbank.code=AT\n\n# beta.properties\nbank.name=Beta"
+},
+{
+"main": false,
+"code": "@Configuration\n@PropertySource(\"classpath:alpha.properties\")\npublic class AlphaConfig { }\n\n@Component\n@PropertySource(\"classpath:beta.properties\")\npublic class BetaSource { }"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>env.getProperty(\"bank.name\")</code> returns <code>Beta</code>."
+},
+{
+"letter": "B",
+"html": "<code>env.getProperty(\"bank.name\")</code> returns <code>Alpha</code>."
+},
+{
+"letter": "C",
+"html": "<code>env.getProperty(\"bank.code\")</code> returns <code>AT</code>."
+},
+{
+"letter": "D",
+"html": "<code>BetaSource</code> is ignored."
+},
+{
+"letter": "E",
+"html": "The start fails: two property files define the same key."
+}
+],
+"h": "bea0566d5f5ec40a36660ba287653760a9efeac9e34091dc8db9e396281e78ea",
+"solution": {
+"key": "AC",
+"intro": "Each <code>@PropertySource</code> adds its file in front of the ones processed before, so the class processed last wins for a key that both files have. A key that only one file has stays visible. A <code>@Component</code> class is processed like a configuration class.",
+"why": {
+"A": "<code>BetaSource</code> is processed after <code>AlphaConfig</code>, its file comes first.",
+"B": "The file processed later wins. With the classes in reverse order the result is <code>Alpha</code>.",
+"C": "<code>beta.properties</code> has no <code>bank.code</code>, so the search reaches <code>alpha.properties</code>.",
+"D": "Then the result would be <code>Alpha</code>. <code>@PropertySource</code> is processed on a <code>@Component</code> class as well.",
+"E": "The same key in two sources is normal: the first source in the search order wins."
+}
+}
+},
+{
+"id": "t15",
+"section": "Transactions",
+"choose": 1,
+"html": "<code>loan</code> and <code>audit</code> are empty. <code>main</code> calls <code>lend(\"Ann\")</code>. What is the result?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class LoanService {\n    // jdbc and audit set through the constructor\n\n    @Transactional\n    public void lend(String member) {\n        jdbc.update(\"insert into loan (member) values (?)\", member);\n        try {\n            audit.log(\"lent to \" + member);\n        } catch (IllegalStateException e) {\n            System.out.println(\"no audit\");\n        }\n    }\n}\n\n@Service\npublic class AuditService {\n    // jdbc set through the constructor\n\n    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void log(String text) {\n        jdbc.update(\"insert into audit (text) values (?)\", text);\n        throw new IllegalStateException(\"audit full\");\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>loan</code> and <code>audit</code> are empty, and <code>main</code> gets an <code>UnexpectedRollbackException</code>."
+},
+{
+"letter": "B",
+"html": "<code>loan</code> holds <code>Ann</code>, <code>audit</code> holds <code>lent to Ann</code>, and <code>main</code> gets nothing."
+},
+{
+"letter": "C",
+"html": "<code>loan</code> holds <code>Ann</code>, <code>audit</code> is empty, and <code>main</code> gets nothing."
+},
+{
+"letter": "D",
+"html": "<code>loan</code> and <code>audit</code> are empty, and <code>main</code> gets the <code>IllegalStateException</code>."
+}
+],
+"h": "087083227b1076a4e6e03efeaa4aad35038c7f402e7ef71c364e7d12c5a5c445",
+"solution": {
+"key": "C",
+"intro": "<code>REQUIRES_NEW</code> suspends the outer transaction and runs <code>log</code> in a transaction of its own. Its rollback does not touch the outer one.",
+"why": {
+"A": "<code>UnexpectedRollbackException</code> comes when a joined method marks the shared transaction rollback-only. Here the two transactions are separate.",
+"B": "The exception leaves <code>log</code>, so its own transaction rolls back the audit row.",
+"C": "The audit transaction rolls back, <code>lend</code> catches the exception, prints <code>no audit</code> and commits.",
+"D": "The exception is caught inside <code>lend</code>, so <code>main</code> sees none and the outer transaction commits."
+}
+}
+},
+{
+"id": "c1",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "<code>main</code> creates the context with <code>AppConfig</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Configuration\npublic class AppConfig {\n    @Bean\n    public Reminder mailReminder() { return new MailReminder(); }\n\n    @Bean\n    @Primary\n    public Reminder smsReminder() { return new SmsReminder(); }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>context.getBean(Reminder.class)</code> throws a <code>NoUniqueBeanDefinitionException</code>."
+},
+{
+"letter": "B",
+"html": "<code>context.getBean(Reminder.class)</code> returns the <code>SmsReminder</code>."
+},
+{
+"letter": "C",
+"html": "<code>context.getBean(\"mailReminder\")</code> throws a <code>NoSuchBeanDefinitionException</code>."
+},
+{
+"letter": "D",
+"html": "<code>context.getBean(Reminder.class)</code> returns a new object at every call."
+},
+{
+"letter": "E",
+"html": "<code>context.getBeansOfType(Reminder.class)</code> returns a map with both beans."
+}
+],
+"h": "19a080643795d4a37068abdc4361adabbbe88a21385e77ba4103cbe0689d3777",
+"solution": {
+"key": "BE",
+"intro": "<code>@Primary</code> decides between candidates wherever Spring looks up one bean by type: at an injection point and at <code>getBean(Class)</code>. The other bean stays registered.",
+"why": {
+"A": "<code>getBean(Class)</code> uses the same rule as injection and picks the primary bean.",
+"B": "Two candidates, one of them primary: Spring returns <code>smsReminder</code>.",
+"C": "<code>mailReminder</code> is an ordinary singleton and can be fetched by its name.",
+"D": "Both beans are singletons. The same <code>SmsReminder</code> comes back every time.",
+"E": "<code>getBeansOfType</code> returns every bean of the type, keyed by name: <code>mailReminder</code> and <code>smsReminder</code>."
+}
+}
+},
+{
+"id": "s10",
+"section": "Spring Boot",
+"choose": 1,
+"html": "This is the whole <code>application.yml</code> of a Spring Boot 2.5 application. The application starts with <code>--spring.profiles.active=summer</code>. What are <code>library.name</code> and <code>library.days</code>?",
+"blocks": [
+{
+"main": false,
+"code": "library:\n  name: City Library\n  days: 14\n---\nspring:\n  config:\n    activate:\n      on-profile: summer\nlibrary:\n  days: 21"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>City Library</code> and <code>21</code>"
+},
+{
+"letter": "B",
+"html": "<code>City Library</code> and <code>14</code>"
+},
+{
+"letter": "C",
+"html": "<code>null</code> and <code>21</code>: the active document replaces the whole file."
+},
+{
+"letter": "D",
+"html": "Nothing: the start fails."
+}
+],
+"h": "a3e8028574ec069e72954381b39a6a8762be0bbb4d7f7a1df520d2b74f3ba17e",
+"solution": {
+"key": "A",
+"intro": "<code>---</code> splits a YAML file into documents. A document with <code>spring.config.activate.on-profile</code> counts only for that profile and overrides the keys it sets. The other keys stay.",
+"why": {
+"A": "<code>name</code> comes from the first document, <code>days</code> from the active <code>summer</code> document further down.",
+"B": "That is the result without the profile.",
+"C": "The second document adds to the first one. Keys it does not set keep their value.",
+"D": "Since Boot 2.4 a profile document may sit in <code>application.yml</code>. A separate file works as well."
+}
+}
+},
+{
+"id": "b08",
+"section": "AOP",
+"choose": 2,
+"html": "<code>@EnableAspectJAutoProxy</code> is active. <code>main</code> calls <code>pay()</code> on the <code>Teller</code> bean. Which two statements use the AOP terms correctly?",
+"blocks": [
+{
+"main": false,
+"code": "@Aspect @Component\npublic class AuditAspect {\n    @Before(\"execution(* *..TransferService.transfer(..))\")\n    public void audit() { System.out.println(\"audit\"); }\n}\n\n@Component\npublic class TransferService {\n    public void transfer() { System.out.println(\"transfer\"); }\n}\n\n@Component\npublic class Teller {\n    private final TransferService service;\n    public Teller(TransferService service) { this.service = service; }\n    public void pay() { service.transfer(); }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The <code>Teller</code> bean is the target object, because it calls <code>transfer()</code>."
+},
+{
+"letter": "B",
+"html": "The advice is the expression <code>execution(* *..TransferService.transfer(..))</code>."
+},
+{
+"letter": "C",
+"html": "The <code>TransferService</code> object behind the proxy is the target object."
+},
+{
+"letter": "D",
+"html": "The execution of <code>transfer()</code> is the join point."
+},
+{
+"letter": "E",
+"html": "The aspect is the method <code>audit()</code>."
+}
+],
+"h": "1f11d19dcf4f98dab248ff90e7ca7825daa17eed8328c104f5c18725b181c7f4",
+"solution": {
+"key": "CD",
+"intro": "The target is the object the aspect advises. The join point is the method execution, the pointcut is the expression that selects it, the advice is the code that runs there, and the aspect is the class that holds both.",
+"why": {
+"A": "<code>Teller</code> is the caller. It is not advised and is no proxy.",
+"B": "The expression is the pointcut. The advice is the method <code>audit()</code>.",
+"C": "The proxy wraps this object.",
+"D": "In Spring AOP a join point is always a method execution.",
+"E": "The aspect is the class <code>AuditAspect</code>. <code>audit()</code> is its advice."
+}
+}
+},
+{
+"id": "a04",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "Which statement about the parameters of a <code>@Bean</code> method is <b>incorrect</b>?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "A parameter <code>Optional&lt;AuditLog&gt;</code> gets <code>Optional.empty()</code> when no <code>AuditLog</code> bean exists."
+},
+{
+"letter": "B",
+"html": "A parameter needs <code>@Autowired</code>, otherwise Spring passes <code>null</code> when it calls the method."
+},
+{
+"letter": "C",
+"html": "A parameter <code>@Value(\"${bank.limit:100}\") int limit</code> gets <code>100</code> when the key is missing."
+},
+{
+"letter": "D",
+"html": "With two <code>Payment</code> beans, a parameter <code>@Qualifier(\"fast\") Payment p</code> gets the bean with that qualifier."
+}
+],
+"h": "a927c378001227e7786010c04f476a870ea0b7119d8e49a91bfec4b6e31d4513",
+"solution": {
+"key": "B",
+"intro": "Spring resolves the parameters of a <code>@Bean</code> method like the parameters of a constructor. <code>@Autowired</code> is not needed there.",
+"why": {
+"A": "<code>Optional</code> works for <code>@Bean</code> parameters as for constructor parameters.",
+"B": "Incorrect: every parameter is injected without <code>@Autowired</code>.",
+"C": "<code>@Value</code> works on a parameter, with its default.",
+"D": "<code>@Qualifier</code> chooses among the candidates, as at any injection point."
+}
+}
+},
+{
+"id": "s9",
+"section": "Spring Boot",
+"choose": 2,
+"html": "A Boot 2.5 project with the parent <code>spring-boot-starter-parent</code> declares one dependency: <code>spring-boot-starter-data-jpa</code>. Which two statements are true?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "It brings the H2 driver, so an embedded database starts without another dependency."
+},
+{
+"letter": "B",
+"html": "It brings <code>spring-boot-starter-web</code>."
+},
+{
+"letter": "C",
+"html": "It brings EclipseLink and Hibernate, and Boot picks one at startup."
+},
+{
+"letter": "D",
+"html": "It brings HikariCP, through <code>spring-boot-starter-jdbc</code>."
+},
+{
+"letter": "E",
+"html": "It brings Hibernate as the JPA implementation."
+}
+],
+"h": "3b98651610e7b50e8026b5eb95bfc5d527fd5b7763f1cc6b31cdb556f6674439",
+"solution": {
+"key": "DE",
+"intro": "A starter is a list of dependencies for one purpose. The JPA starter brings Spring Data JPA, Hibernate and the JDBC starter, but no database driver.",
+"why": {
+"A": "The driver is your choice. H2, PostgreSQL or another driver is a dependency of its own.",
+"B": "Web support comes with <code>spring-boot-starter-web</code>, which the JPA starter does not include.",
+"C": "The starter brings Hibernate only. EclipseLink would replace it by hand.",
+"D": "<code>spring-boot-starter-data-jpa</code> includes <code>spring-boot-starter-jdbc</code>, and that one includes HikariCP.",
+"E": "<code>hibernate-core</code> comes with the starter."
+}
+}
+},
+{
+"id": "a13",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "The context starts with <code>AppConfig</code>. All classes are in the same package. What does the program print?",
+"blocks": [
+{
+"main": false,
+"code": "@Component(\"auditLog\")\npublic class FileAuditLog implements AuditLog { }\n\npublic class DbAuditLog implements AuditLog { }\n\n@Configuration\n@ComponentScan\npublic class AppConfig {\n    @Bean\n    public AuditLog auditLog() { return new DbAuditLog(); }\n}"
+},
+{
+"main": true,
+"code": "Object log = context.getBean(\"auditLog\");\nSystem.out.println(log.getClass().getSimpleName());"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>FileAuditLog</code>, because the scanned class wins."
+},
+{
+"letter": "B",
+"html": "The start fails with a <code>ConflictingBeanDefinitionException</code>."
+},
+{
+"letter": "C",
+"html": "A <code>NoUniqueBeanDefinitionException</code>."
+},
+{
+"letter": "D",
+"html": "<code>DbAuditLog</code>, because the <code>@Bean</code> method wins."
+}
+],
+"h": "e089e9829215feef4b4ea7a4273ab9d8f274fbe283df7c1eb8aa5f134b390620",
+"solution": {
+"key": "D",
+"intro": "In plain Spring a <code>@Bean</code> method may override a scanned definition with the same name. Only one bean <code>auditLog</code> remains.",
+"why": {
+"A": "The <code>@Bean</code> definition replaces the scanned one.",
+"B": "That exception is for two scanned classes with the same name. A <code>@Bean</code> method overrides a scanned class.",
+"C": "A lookup by name never has two candidates: one name, one bean.",
+"D": "The <code>@Bean</code> method wins, there is one <code>AuditLog</code> bean."
+}
+}
+},
+{
+"id": "b14",
+"section": "AOP",
+"choose": 2,
+"html": "<code>@EnableAspectJAutoProxy</code> is active and all classes are beans. Which calls print <code>advised</code>?",
+"blocks": [
+{
+"main": false,
+"code": "@Aspect @Component\npublic class LogAspect {\n    @Pointcut(\"execution(* com.bank.service.*.*(..))\")\n    void service() { }\n\n    @Pointcut(\"execution(* find*(..))\")\n    void finder() { }\n\n    @Before(\"service() && !finder()\")\n    public void log() { System.out.println(\"advised\"); }\n}\n// com.bank.service.AccountService  : findAll(), close()\n// com.bank.service.TransferService : transfer()\n// com.bank.service.jdbc.JdbcService: close()\n// com.bank.repo.AccountRepo        : save()"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>accountService.findAll()</code>"
+},
+{
+"letter": "B",
+"html": "<code>accountService.close()</code>"
+},
+{
+"letter": "C",
+"html": "<code>transferService.transfer()</code>"
+},
+{
+"letter": "D",
+"html": "<code>jdbcService.close()</code>"
+},
+{
+"letter": "E",
+"html": "<code>accountRepo.save()</code>"
+}
+],
+"h": "2e7e892248e27ea145e47f9982848a8fcde849214ee0fd237e338222bb7f8364",
+"solution": {
+"key": "BC",
+"intro": "Named pointcuts combine like boolean values: a method must be in <code>com.bank.service</code> and must not start with <code>find</code>.",
+"why": {
+"A": "<code>findAll</code> matches <code>finder()</code>, and <code>!finder()</code> removes it.",
+"B": "In the package and not a finder.",
+"C": "In the package and not a finder.",
+"D": "<code>service.*</code> does not reach the sub-package <code>jdbc</code>.",
+"E": "<code>com.bank.repo</code> is outside <code>service()</code>."
+}
+}
+},
+{
+"id": "d6",
+"section": "JPA and Spring Data",
+"choose": 1,
+"html": "A Boot 2.5 project with <code>spring-boot-starter-data-jpa</code> and H2 has these three classes. Nothing else names a package. What happens at startup?",
+"blocks": [
+{
+"main": false,
+"code": "// com/library/app/LibraryApp.java\n@SpringBootApplication\npublic class LibraryApp { }\n\n// com/library/app/BookRepository.java\npublic interface BookRepository extends JpaRepository<Book, Long> { }\n\n// com/library/model/Book.java\n@Entity\npublic class Book {\n    @Id @GeneratedValue private Long id;\n    private String title;\n    // constructors\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The context starts: Hibernate finds every <code>@Entity</code> on the classpath."
+},
+{
+"letter": "B",
+"html": "The context starts, and the first call of a repository method fails."
+},
+{
+"letter": "C",
+"html": "The start fails: <code>Book</code> is not a managed type, because it lies outside the package of <code>LibraryApp</code>."
+},
+{
+"letter": "D",
+"html": "The start fails: no bean of type <code>BookRepository</code> exists."
+}
+],
+"h": "fac7fd113a2ce1987698c628c27c1e23f935de04837f65f844573a98261ed1a5",
+"solution": {
+"key": "C",
+"intro": "Boot searches entities and repositories from the package of the <code>@SpringBootApplication</code> class down, here <code>com.library.app</code>. <code>com.library.model</code> lies beside it. <code>@EntityScan(\"com.library.model\")</code> or moving the class would fix it.",
+"why": {
+"A": "Boot does not scan the whole classpath, only the packages from the application class down.",
+"B": "Spring Data checks the entity type when it builds the repository, during the start.",
+"C": "“Not a managed type: class com.library.model.Book”, when the repository bean is created.",
+"D": "The repository is found: it lies in the package of the application class. Its entity is the problem."
+}
+}
+},
+{
+"id": "j9",
+"section": "JDBC",
+"choose": 2,
+"html": "The <code>book</code> table holds its five starting rows. <code>main</code> calls <code>byAuthor(\"Austen\")</code>, <code>byAuthor(\"Tolkien\")</code> and <code>byTitle(\"Hobbit\")</code>, and catches any exception. Which two statements are true?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": false,
+"code": "@Repository\npublic class BookDao {\n    private final JdbcTemplate jdbc;\n    private int mapped;\n    // constructor sets jdbc\n\n    private Book map(ResultSet rs, int rowNum) throws SQLException {\n        mapped++;\n        return new Book(rs.getString(\"title\"), rs.getInt(\"copies\"));\n    }\n\n    public List<Book> byAuthor(String author) {\n        return jdbc.query(\"select title, copies from book where author = ?\",\n                this::map, author);\n    }\n\n    public Book byTitle(String title) {\n        return jdbc.queryForObject(\"select title, copies from book where title = ?\",\n                this::map, title);\n    }\n\n    public int mapped() { return mapped; }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>byAuthor(\"Tolkien\")</code> throws an <code>EmptyResultDataAccessException</code>."
+},
+{
+"letter": "B",
+"html": "<code>byTitle(\"Hobbit\")</code> returns <code>null</code>."
+},
+{
+"letter": "C",
+"html": "<code>byAuthor(\"Tolkien\")</code> returns an empty list."
+},
+{
+"letter": "D",
+"html": "<code>mapped()</code> returns <code>5</code> afterwards: the mapper sees every row of the table."
+},
+{
+"letter": "E",
+"html": "<code>byTitle(\"Hobbit\")</code> throws an <code>EmptyResultDataAccessException</code>."
+}
+],
+"h": "872baabdf971a9087912ff8dcee4d505a96f382becc9af6936b3219e99c26d29",
+"solution": {
+"key": "CE",
+"intro": "The mapper runs once for each row of the result. <code>query</code> returns a list of any length, <code>queryForObject</code> insists on exactly one row.",
+"why": {
+"A": "<code>query</code> returns an empty list when no row matches.",
+"B": "<code>queryForObject</code> never returns <code>null</code> for a missing row. It throws.",
+"C": "No book by Tolkien: <code>[]</code>.",
+"D": "The mapper only sees the rows the query returns: Emma and Persuasion. <code>mapped()</code> is 2.",
+"E": "No row for <code>Hobbit</code>: “Incorrect result size: expected 1, actual 0”."
+}
+}
+},
+{
+"id": "a10",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "<code>main</code> creates the context with <code>Clock</code> and <code>Shop</code>. No bean of type <code>AuditLog</code> exists. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Component\npublic class Clock { }\n\n@Component\npublic class Shop {\n    @Autowired(required = false)\n    public void setServices(Clock clock, AuditLog log) {\n        System.out.println(\"setServices\");\n    }\n    @Autowired\n    public void setAudit(ObjectProvider<AuditLog> audit) {\n        System.out.println(\"audit \" + audit.getIfAvailable());\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>setServices</code> is not called, because <code>log</code> cannot be resolved."
+},
+{
+"letter": "B",
+"html": "<code>setServices</code> is called with the <code>Clock</code> bean and <code>null</code> for <code>log</code>."
+},
+{
+"letter": "C",
+"html": "<code>setAudit</code> is called and prints <code>audit null</code>."
+},
+{
+"letter": "D",
+"html": "The start fails because of <code>setAudit</code>."
+},
+{
+"letter": "E",
+"html": "The start fails: <code>setServices</code> needs an <code>AuditLog</code>."
+}
+],
+"h": "ee3b4decfcef49b6ee1b2b039a580a9d37f727f066a7321180a801c2d0ffb356",
+"solution": {
+"key": "AC",
+"intro": "With <code>required = false</code> Spring calls a method only if it can resolve every parameter. An <code>ObjectProvider</code> is always injectable, and <code>getIfAvailable()</code> returns <code>null</code> when no bean exists.",
+"why": {
+"A": "One parameter is missing, so Spring skips the whole method.",
+"B": "Spring does not pass <code>null</code> for a missing parameter here: it leaves the method out.",
+"C": "The provider itself is injected, the lookup finds nothing.",
+"D": "The provider is there to ask later. An empty result is allowed.",
+"E": "<code>required = false</code> keeps the start alive."
+}
+}
+},
+{
+"id": "j10",
+"section": "JDBC",
+"choose": 1,
+"html": "The column <code>title</code> is <code>not null</code> and unique, and <code>Dune</code> exists. What do <code>add(\"Dune\")</code> and <code>add(null)</code> return?",
+"blocks": [
+{
+"main": false,
+"code": "public String add(String title) {\n    try {\n        jdbc.update(\"insert into book (title, author, copies) values (?, ?, ?)\",\n                title, \"Anon\", 1);\n        return \"added\";\n    } catch (DuplicateKeyException e) {\n        return \"duplicate\";\n    } catch (DataIntegrityViolationException e) {\n        return \"integrity\";\n    } catch (DataAccessException e) {\n        return \"access\";\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>\"duplicate\"</code>, then <code>\"access\"</code>"
+},
+{
+"letter": "B",
+"html": "<code>\"duplicate\"</code>, then <code>\"integrity\"</code>"
+},
+{
+"letter": "C",
+"html": "<code>\"integrity\"</code>, then <code>\"integrity\"</code>"
+},
+{
+"letter": "D",
+"html": "<code>\"added\"</code>, then <code>\"access\"</code>"
+}
+],
+"h": "50ee7a0a0f8fc9a912c4d902eb62e54b0b4a14973b80fdc52dc20bf5a28521db",
+"solution": {
+"key": "B",
+"intro": "<code>JdbcTemplate</code> translates the error code of the database into a specific <code>DataAccessException</code>. The first matching <code>catch</code> block runs.",
+"why": {
+"A": "A missing value for a <code>not null</code> column is a broken constraint, which is more specific than <code>DataAccessException</code>.",
+"B": "A second <code>Dune</code> breaks the unique constraint: <code>DuplicateKeyException</code>. <code>null</code> breaks <code>not null</code>: <code>DataIntegrityViolationException</code>.",
+"C": "<code>DuplicateKeyException</code> is a subclass of <code>DataIntegrityViolationException</code>, and its <code>catch</code> block comes first.",
+"D": "<code>Dune</code> exists already, so the insert fails."
+}
+}
+},
+{
+"id": "c4",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "<code>library.properties</code> is loaded with <code>@PropertySource</code> and holds the line <code>library.genres=crime,poetry,travel</code>. <code>AppConfig</code> scans these classes. Which two statements about <code>LoanPolicy</code> are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Component(\"loanDefaults\")\npublic class LoanDefaults {\n    public int getDays() { return 7; }\n}\n\n@Component\npublic class LoanPolicy {\n    @Value(\"#{'${library.genres}'.split(',')}\")\n    private List<String> genres;\n\n    @Value(\"#{loanDefaults.days * 2}\")\n    private int days;\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>genres</code> holds three elements."
+},
+{
+"letter": "B",
+"html": "The start fails."
+},
+{
+"letter": "C",
+"html": "<code>days</code> is <code>7</code>."
+},
+{
+"letter": "D",
+"html": "<code>genres</code> holds one element, the text <code>crime,poetry,travel</code>."
+},
+{
+"letter": "E",
+"html": "<code>days</code> is <code>14</code>: the expression calls <code>getDays()</code> and doubles it."
+}
+],
+"h": "c9b0bc8f33f8dbd3f41a98d57fbb0f461f374dac77bd781b89dbfd4846995918",
+"solution": {
+"key": "AE",
+"intro": "Spring first replaces the placeholder, then evaluates the expression. In SpEL a bean is addressed by its name, and <code>.days</code> calls <code>getDays()</code>.",
+"why": {
+"A": "The placeholder gives the text <code>'crime,poetry,travel'</code>, <code>split(',')</code> cuts it into three parts, and Spring turns the array into a list.",
+"B": "A placeholder inside an expression is resolved first. This is a common way to compute with a property.",
+"C": "SpEL evaluates the whole expression: <code>7 * 2</code>.",
+"D": "The expression returns three strings. Without <code>split</code> plain Spring would give one element, the whole text. Spring Boot converts a comma-separated text into a list on its own, so there it would be three elements even without <code>split</code>.",
+"E": "<code>loanDefaults.days</code> reads the getter of the bean <code>loanDefaults</code> and gives 7, doubled to 14."
+}
+}
+},
+{
+"id": "j8",
+"section": "JDBC",
+"choose": 2,
+"html": "The <code>book</code> table holds its five starting rows. Which two expressions return a <code>List&lt;String&gt;</code> with <code>Dune</code> and <code>Solaris</code>?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": true,
+"code": "String sql = \"select title from book where copies > ?\";"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>jdbc.queryForObject(sql, String.class, 2)</code>"
+},
+{
+"letter": "B",
+"html": "<code>jdbc.queryForList(sql, String.class, 2)</code>"
+},
+{
+"letter": "C",
+"html": "<code>jdbc.queryForList(sql, 2)</code>"
+},
+{
+"letter": "D",
+"html": "<code>jdbc.query(sql, (rs, rowNum) -&gt; rs.getString(\"title\"), 2)</code>"
+},
+{
+"letter": "E",
+"html": "<code>jdbc.queryForList(\"select title, copies from book where copies &gt; ?\", String.class, 2)</code>"
+}
+],
+"h": "3fe62c855e03637a9c80b91e8213715bb433781cabba0552abd0f563d781429a",
+"solution": {
+"key": "BD",
+"intro": "Two books have more than two copies: Dune (3) and Solaris (4). A list of single values comes from <code>queryForList</code> with an element type, or from <code>query</code> with a <code>RowMapper</code>.",
+"why": {
+"A": "<code>queryForObject</code> expects exactly one row and throws an <code>IncorrectResultSizeDataAccessException</code> for two.",
+"B": "One column, element type <code>String</code>: <code>[Dune, Solaris]</code>.",
+"C": "Without an element type the result is a <code>List&lt;Map&lt;String, Object&gt;&gt;</code>, one map per row.",
+"D": "The <code>RowMapper</code> turns each row into its title: <code>[Dune, Solaris]</code>.",
+"E": "With an element type the query must return one column. Two columns give an <code>IncorrectResultSetColumnCountException</code>."
+}
+}
+},
+{
+"id": "c3",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "<code>AppConfig</code> scans these classes. No profile is set anywhere else. What does <code>main</code> print?",
+"blocks": [
+{
+"main": false,
+"code": "public interface Storage { }\n\n@Component\n@Profile(\"cloud\")\npublic class CloudStorage implements Storage { }\n\n@Component\n@Profile(\"!cloud\")\npublic class DiskStorage implements Storage { }"
+},
+{
+"main": true,
+"code": "AnnotationConfigApplicationContext context =\n        new AnnotationConfigApplicationContext(AppConfig.class);\ncontext.getEnvironment().setActiveProfiles(\"cloud\");\nStorage storage = context.getBean(Storage.class);\nSystem.out.println(storage.getClass().getSimpleName());"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>CloudStorage</code>, because <code>cloud</code> is now active."
+},
+{
+"letter": "B",
+"html": "A <code>NoUniqueBeanDefinitionException</code>."
+},
+{
+"letter": "C",
+"html": "<code>DiskStorage</code>, because the bean already exists."
+},
+{
+"letter": "D",
+"html": "<code>setActiveProfiles</code> throws an <code>IllegalStateException</code>."
+}
+],
+"h": "b60b2390e305153b3593c31a4333eb67a3f4d569efb835b7cef4d3770697e296",
+"solution": {
+"key": "C",
+"intro": "The constructor with a class registers it and refreshes the context at once. <code>@Profile</code> is checked while the bean definitions are read, so the profiles must be set before the refresh: create the context empty, call <code>setActiveProfiles</code>, then <code>register</code> and <code>refresh</code>.",
+"why": {
+"A": "<code>cloud</code> becomes active only after the beans exist. With the profile set before the refresh, <code>CloudStorage</code> is the bean.",
+"B": "Only one of the two classes was registered: at the refresh no profile was active, so only <code>\"!cloud\"</code> matched.",
+"C": "<code>DiskStorage</code> was registered during the refresh. Changing the profiles later does not change the beans.",
+"D": "The call is allowed: <code>getActiveProfiles()</code> returns <code>cloud</code> afterwards. It only has no effect on beans that already exist."
+}
+}
+},
+{
+"id": "t11",
+"section": "Transactions",
+"choose": 1,
+"html": "<code>main</code> calls <code>lend(\"Ann\")</code> and <code>renew(\"Ben\")</code> and catches both exceptions. What does <code>loan</code> hold then?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\n@Transactional(rollbackFor = Exception.class)\npublic class LoanService {\n    private final JdbcTemplate jdbc;\n    // constructor sets jdbc\n\n    public void lend(String member) throws Exception {\n        jdbc.update(\"insert into loan (member) values (?)\", member);\n        throw new Exception(\"card expired\");\n    }\n\n    @Transactional(timeout = 10)\n    public void renew(String member) throws Exception {\n        jdbc.update(\"insert into loan (member) values (?)\", member);\n        throw new Exception(\"card expired\");\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "Only <code>Ben</code>."
+},
+{
+"letter": "B",
+"html": "No rows."
+},
+{
+"letter": "C",
+"html": "Only <code>Ann</code>."
+},
+{
+"letter": "D",
+"html": "<code>Ann</code> and <code>Ben</code>."
+}
+],
+"h": "e1c6e970e31d23bb8e4311447bb56dc59602b2ddd337a0718762d05fbb4b08b6",
+"solution": {
+"key": "A",
+"intro": "<code>@Transactional</code> on a method replaces the annotation of the class completely. Its attributes are not merged with those of the class.",
+"why": {
+"A": "<code>lend</code> uses the class rule and rolls back. <code>renew</code> has its own annotation without <code>rollbackFor</code>, so the checked exception commits.",
+"B": "<code>renew</code> does not inherit <code>rollbackFor</code> from the class.",
+"C": "It is the other way round: the class rule rolls back <code>lend</code>, and <code>renew</code> commits.",
+"D": "<code>lend</code> runs with <code>rollbackFor = Exception.class</code> and rolls back."
+}
+}
+},
+{
+"id": "a16",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "Which two statements about init and destroy callbacks of a singleton are true?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "If a <code>@PostConstruct</code> method throws an exception, Spring logs it and still registers the bean."
+},
+{
+"letter": "B",
+"html": "If <code>afterPropertiesSet()</code> throws an exception, the start fails with a <code>BeanCreationException</code>."
+},
+{
+"letter": "C",
+"html": "<code>@Bean(initMethod = \"start\")</code> on a class without a method <code>start()</code> makes the start fail."
+},
+{
+"letter": "D",
+"html": "If a <code>@PreDestroy</code> method throws an exception, <code>close()</code> passes it on to the caller."
+},
+{
+"letter": "E",
+"html": "<code>@Bean(initMethod = \"open\")</code> calls <code>open()</code> again at every <code>getBean</code> of the singleton."
+}
+],
+"h": "2650d01b7a2da9538d98f73844deaded678c789b3a428d9392e2cef9f5df8510",
+"solution": {
+"key": "BC",
+"intro": "An error in an init callback stops the creation of the bean and with it the start. An error in a destroy callback is only logged, so <code>close()</code> can destroy the other beans.",
+"why": {
+"A": "An exception from <code>@PostConstruct</code> stops the start as well: <code>BeanCreationException</code>.",
+"B": "“Invocation of init method failed”, the cause is the exception of <code>afterPropertiesSet()</code>.",
+"C": "“Could not find an init method named 'start'”.",
+"D": "<code>close()</code> logs the exception and returns normally.",
+"E": "Init callbacks run once per object. A singleton is created once."
+}
+}
+},
+{
+"id": "t13",
+"section": "Transactions",
+"choose": 1,
+"html": "<code>LoanService</code> is also a bean of the context. <code>main</code> creates a second object with <code>new</code> and calls <code>lend(\"Ann\")</code> on it. What does <code>loan</code> hold then?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class LoanService {\n    private final JdbcTemplate jdbc;\n    public LoanService(JdbcTemplate jdbc) { this.jdbc = jdbc; }\n\n    @Transactional\n    public void lend(String member) {\n        jdbc.update(\"insert into loan (member) values (?)\", member);\n        throw new IllegalStateException(\"no copies left\");\n    }\n}"
+},
+{
+"main": true,
+"code": "LoanService service = new LoanService(jdbc);\ntry {\n    service.lend(\"Ann\");\n} catch (IllegalStateException e) {\n    System.out.println(e.getMessage());\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "Nothing: <code>@Transactional</code> rolls the insert back."
+},
+{
+"letter": "B",
+"html": "Nothing: <code>lend</code> throws before the insert, because the object is no bean."
+},
+{
+"letter": "C",
+"html": "<code>Ann</code>, because <code>@Transactional</code> rolls back only checked exceptions."
+},
+{
+"letter": "D",
+"html": "<code>Ann</code>: no proxy wraps an object created with <code>new</code>, so the insert commits on its own."
+}
+],
+"h": "89e1c46ede508bf2016bef779f8137f7dbfd318b3bc3cf101a0f56c2adffa843",
+"solution": {
+"key": "D",
+"intro": "The annotation does nothing by itself. The proxy that Spring puts around the bean starts and ends the transaction. An object created with <code>new</code> has no proxy.",
+"why": {
+"A": "Through the bean from <code>context</code> the insert would be rolled back. This object has no proxy.",
+"B": "The method runs like any Java method. The <code>JdbcTemplate</code> it got works without a transaction.",
+"C": "By default runtime exceptions roll back, checked exceptions commit.",
+"D": "No transaction runs, the insert commits at once, and the exception changes nothing."
+}
+}
+},
+{
+"id": "a14",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "<code>main</code> calls <code>context.getBean(Cart.class)</code> twice and keeps the results as <code>c1</code> and <code>c2</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Component\n@Scope(\"prototype\")\npublic class Cart {\n    @Autowired\n    public PriceList priceList;\n}\n\n@Component\npublic class PriceList { }"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>c1 == c2</code> is <code>false</code>, because <code>Cart</code> is a prototype."
+},
+{
+"letter": "B",
+"html": "<code>c1.priceList == c2.priceList</code> is <code>false</code>."
+},
+{
+"letter": "C",
+"html": "<code>PriceList</code> is created twice."
+},
+{
+"letter": "D",
+"html": "<code>PriceList</code> is created during the start, <code>Cart</code> only at <code>getBean</code>."
+},
+{
+"letter": "E",
+"html": "Each <code>getBean</code> returns a copy of one <code>Cart</code>."
+}
+],
+"h": "8e965904a7292cab4064714d25f84463dd97f1153ef4f65f3b1fc7f528788546",
+"solution": {
+"key": "AD",
+"intro": "The scope belongs to each bean. A prototype gets a new object per request, its singleton dependency stays the one shared object.",
+"why": {
+"A": "Each <code>getBean</code> of a prototype creates a new object.",
+"B": "Both carts get the same singleton <code>PriceList</code>.",
+"C": "A singleton is created once per context.",
+"D": "Eager singletons are created at the start, prototypes on request.",
+"E": "A prototype is not created at the start, and Spring never copies objects."
+}
+}
+},
+{
+"id": "s11",
+"section": "Spring Boot",
+"choose": 1,
+"html": "In a Spring Boot 2.5 application, the application class carries <code>@EnableConfigurationProperties(LibraryProperties.class)</code>. <code>application.properties</code> holds <code>library.name=City</code> and <code>library.max-loans=8</code>. What happens?",
+"blocks": [
+{
+"main": false,
+"code": "@ConfigurationProperties(prefix = \"library\")\npublic class LibraryProperties {\n    private String name;\n    private int maxLoans = 5;\n\n    public String getName() { return name; }\n    public void setName(String name) { this.name = name; }\n\n    public int getMaxLoans() { return maxLoans; }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>getName()</code> returns <code>City</code>, <code>getMaxLoans()</code> returns <code>8</code>."
+},
+{
+"letter": "B",
+"html": "The start fails: Boot finds no setter for <code>max-loans</code>."
+},
+{
+"letter": "C",
+"html": "<code>getName()</code> returns <code>City</code>, <code>getMaxLoans()</code> returns <code>5</code>: without a setter Boot skips the key."
+},
+{
+"letter": "D",
+"html": "<code>getName()</code> returns <code>null</code>, <code>getMaxLoans()</code> returns <code>5</code>: Boot binds nothing when one setter is missing."
+}
+],
+"h": "810373a71b235af778b69d813ab4d6405fde50b7968a9d6e4edfd3682b5890a9",
+"solution": {
+"key": "B",
+"intro": "A JavaBean class like this one is bound through its setters. A key in the file with the prefix of the class needs a setter for its property.",
+"why": {
+"A": "<code>maxLoans</code> has no setter, so Boot cannot write the 8 into it.",
+"B": "Boot reports “No setter found for property: max-loans”, and the context does not start. Without the key it would start, with the 5.",
+"C": "Boot does not skip a key it cannot bind. It stops the start.",
+"D": "Boot does not quietly bind nothing. The missing setter stops the start."
+}
+}
+},
+{
+"id": "d7",
+"section": "JPA and Spring Data",
+"choose": 1,
+"html": "The project uses <code>spring-boot-starter-data-jpa</code>. <code>Book</code> is an entity with the properties <code>title</code>, <code>author</code> and <code>copies</code>, and <code>toString()</code> returns the title. The table holds its five starting rows. What does <code>main</code> print?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": false,
+"code": "public interface BookRepository extends JpaRepository<Book, Long> {\n    List<Book> findByCopiesBetweenOrderByTitle(int min, int max);\n    long countByAuthor(String author);\n}"
+},
+{
+"main": true,
+"code": "BookRepository books = context.getBean(BookRepository.class);\nSystem.out.println(books.findByCopiesBetweenOrderByTitle(1, 3));\nSystem.out.println(books.countByAuthor(\"Austen\"));"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>[Emma, Persuasion]</code>, then <code>2</code>"
+},
+{
+"letter": "B",
+"html": "<code>[Dune, Emma, Persuasion]</code>, then <code>[Emma, Persuasion]</code>"
+},
+{
+"letter": "C",
+"html": "Nothing: the start fails, because a count cannot be derived from a method name."
+},
+{
+"letter": "D",
+"html": "<code>[Dune, Emma, Persuasion]</code>, then <code>2</code>"
+}
+],
+"h": "a7f9de6be02accbb8a4bb63fdc0309543929de48dd7d2e10f179ad7afcd514e9",
+"solution": {
+"key": "D",
+"intro": "<code>Between</code> includes both bounds, like <code>between</code> in SQL. A method name that starts with <code>countBy</code> returns the number of matching rows.",
+"why": {
+"A": "<code>Between</code> is inclusive: Dune with 3 copies is in the result.",
+"B": "<code>countByAuthor</code> returns a number, as its return type <code>long</code> says.",
+"C": "<code>count</code>, <code>exists</code> and <code>delete</code> are valid prefixes of a derived query.",
+"D": "1 to 3 copies: Dune (3), Emma (1), Persuasion (2), sorted by title. Two books by Austen."
+}
+}
+},
+{
+"id": "b10",
+"section": "AOP",
+"choose": 2,
+"html": "<code>AppConfig</code> has <code>@ComponentScan</code> and <code>@EnableAspectJAutoProxy</code> without attributes. <code>run()</code> is called on the <code>Client</code> bean. Which calls inside <code>run()</code> print a <code>trace</code> line first?",
+"blocks": [
+{
+"main": false,
+"code": "@Component\npublic class MailNotifier implements Notifier {\n    public void send() { }\n}\n\n@Component\npublic class Ledger {\n    public void add() { }\n    public final void close() { }\n    public static void util() { }\n}\n\n@Aspect @Component\npublic class TraceAspect {\n    @Before(\"execution(* *..MailNotifier.*(..))\"\n        + \" || execution(* *..Ledger.*(..))\")\n    public void trace() { System.out.println(\"trace\"); }\n}\n\n@Component\npublic class Client {\n    private final Notifier notifier;\n    private final Ledger ledger;\n    // constructor sets both\n    public void run() {\n        notifier.send();\n        ledger.add();\n        ledger.close();\n        Ledger.util();\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>ledger.close()</code>"
+},
+{
+"letter": "B",
+"html": "<code>Ledger.util()</code>"
+},
+{
+"letter": "C",
+"html": "<code>notifier.send()</code>"
+},
+{
+"letter": "D",
+"html": "<code>ledger.add()</code>"
+},
+{
+"letter": "E",
+"html": "None of them."
+}
+],
+"h": "9d8676cad19ba49cb32690fa7ca8f09ba0a2b7c5afe3a1c27279717b014d6bba",
+"solution": {
+"key": "CD",
+"intro": "Only calls that go through the proxy to an overridable or interface method are advised.",
+"why": {
+"A": "A CGLIB subclass cannot override a <code>final</code> method: the call goes straight to the code, without advice.",
+"B": "A static call does not go through any object, so no proxy sees it.",
+"C": "<code>MailNotifier</code> has an interface: a JDK proxy, and <code>send()</code> is advised.",
+"D": "<code>Ledger</code> has no interface: a CGLIB proxy, and <code>add()</code> is advised.",
+"E": "The container injects the proxies everywhere, also into constructors."
+}
+}
+}
+];
+const ASSUMPTIONS = `
+  <p>Two kinds of question. Questions on the container, configuration, properties, profiles, SpEL and AOP are plain Spring 5.3
+  (Java 17): <code>main</code> creates an <code>AnnotationConfigApplicationContext</code> with the classes the question names, without Spring Boot.</p>
+  <p>Questions on JDBC, transactions, Spring Boot and JPA are a Spring Boot 2.5 application with <code>spring-boot-starter-jdbc</code>
+  (<code>spring-boot-starter-data-jpa</code> where the question says so) and an embedded H2 database. There, in the block marked
+  <code>main</code>, <code>context</code> is the context that <code>SpringApplication.run</code> returned, and <code>jdbc</code> is the
+  <code>JdbcTemplate</code> that Boot created.</p>
+  <p>Imports, package lines, getters and setters are left out, package names are shortened, and everything outside the code shown is
+  configured without errors.</p>
+  <p>The tables: <code>book</code> has the columns <code>id</code> (generated), <code>title</code> (<code>not null</code>, unique),
+  <code>author</code> and <code>copies</code>. <code>loan</code> has <code>id</code> and <code>member</code>, <code>audit</code> has
+  <code>id</code> and <code>text</code>, both with generated ids.</p>
+  <p>No profile is active, and there are no other properties, constraints or surrounding transactions than the question shows.
+  <code>main</code> calls the beans it gets from <code>context</code>, that is, through their proxies.</p>
+  <p>Each question starts with a fresh application and database: <code>book</code> holds its five starting rows, and the other two tables are empty.
+  The questions that depend on these rows show them again.</p>
+  <table class="review" style="max-width:420px"><tr><th>id</th><th>title</th><th>author</th><th>copies</th></tr><tr><td>1</td><td>Dune</td><td>Herbert</td><td>3</td></tr><tr><td>2</td><td>Emma</td><td>Austen</td><td>1</td></tr><tr><td>3</td><td>Ulysses</td><td>Joyce</td><td>0</td></tr><tr><td>4</td><td>Persuasion</td><td>Austen</td><td>2</td></tr><tr><td>5</td><td>Solaris</td><td>Lem</td><td>4</td></tr></table>`;
+
+const ROOMTABLE = `<div class="small" style="margin-top:4px">Table <code>book</code>, the five starting rows</div>
+  <table class="review roomtable"><tr><th>id</th><th>title</th><th>author</th><th>copies</th></tr><tr><td>1</td><td>Dune</td><td>Herbert</td><td>3</td></tr><tr><td>2</td><td>Emma</td><td>Austen</td><td>1</td></tr><tr><td>3</td><td>Ulysses</td><td>Joyce</td><td>0</td></tr><tr><td>4</td><td>Persuasion</td><td>Austen</td><td>2</td></tr><tr><td>5</td><td>Solaris</td><td>Lem</td><td>4</td></tr></table>`;
+
+function escapeHtml(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+let h = `<h1>Mock Exam Days 1 and 2: solution</h1>
+  <p class="sub">Every question with the right answer and why each option is right or wrong.</p>
+  <details><summary>Assumptions for all questions</summary><div class="box">${ASSUMPTIONS}</div></details>
+  <div class="jump">${QUESTIONS.map((q, i) => `<a href="#q${i + 1}">${i + 1}</a>`).join("")}</div>`;
+QUESTIONS.forEach((q, i) => {
+  const key = q.solution.key;
+  h += `<div class="q" id="q${i + 1}"><div class="qhead"><span>Question ${i + 1}</span><span>${q.section}</span></div>`;
+  h += `<p class="qtext">${q.html} <span class="choose">${q.choose === 2 ? "(Choose two.)" : "(Choose one.)"}</span></p>`;
+  for (const b of q.blocks) h += b.roomtable ? ROOMTABLE : `<div class="code${b.main ? " main" : ""}"><pre>${escapeHtml(b.code)}</pre></div>`;
+  h += `<div class="options">`;
+  for (const o of q.options) {
+    const right = key.includes(o.letter);
+    h += `<div class="opt${right ? " right" : ""}"><span class="mark">${right ? "&#10003;" : ""}</span><span class="l">${o.letter}.</span><span>${o.html}</span></div>`;
+  }
+  h += `</div><div class="explain"><h3>Answer ${key.split("").join(", ")}</h3>${q.solution.intro ? `<p style="margin:0 0 6px">${q.solution.intro}</p>` : ""}`;
+  for (const o of q.options) {
+    const right = key.includes(o.letter), why = q.solution.why[o.letter] || "";
+    h += `<div class="why ${right ? "yes" : "nope"}"><span class="s">${right ? "&#10003;" : "&#10007;"}</span><b>${o.letter}</b><span>${why}</span></div>`;
+  }
+  h += `</div></div>`;
+});
+document.getElementById("page").innerHTML = h;
+</script>
+</body>
+</html>
