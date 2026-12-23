@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Professional 2V0-72.22: Final Mock Exam</title>
+<style>
+  :root { --ink:#1b1f24; --label:#5a6472; --hair:#d5dbe3; --bar:#2b3038; --soft:#f3f5f8; --sel:#e6ebf2; --accent:#8a1c2b; --good:#1e7a4f; --bad:#b0413a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; font-size:16px; display:flex; flex-direction:column; }
+  code, pre { font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size:0.92em; }
+  header { background:var(--bar); color:#fff; display:flex; align-items:center; gap:24px; padding:10px 24px; flex:none; }
+  header .title { font-weight:600; flex:1; }
+  header .count, header .time { font-variant-numeric:tabular-nums; }
+  header .time.low { color:#ffb4ab; font-weight:600; }
+  main { flex:1; overflow:auto; padding:28px 24px 40px; }
+  .page { max-width:960px; margin:0 auto; }
+  footer { flex:none; border-top:1px solid var(--hair); background:var(--soft); display:flex; align-items:center; gap:10px; padding:10px 24px; }
+  footer .spacer { flex:1; }
+  button { font:inherit; padding:8px 18px; border:1px solid #9aa3af; background:#fff; color:var(--ink); border-radius:3px; cursor:pointer; }
+  button:hover { background:var(--sel); }
+  button.primary { background:var(--bar); color:#fff; border-color:var(--bar); }
+  button.primary:hover { background:#3d434d; }
+  button:disabled { opacity:0.4; cursor:default; }
+  label.mark { display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:19px; margin:28px 0 10px; }
+  .sub { color:var(--label); margin:0 0 20px; }
+  .rules li { margin:6px 0; line-height:1.45; }
+  .qhead { color:var(--label); font-size:14px; margin-bottom:10px; display:flex; gap:16px; }
+  .qhead .marked { color:var(--accent); font-weight:600; }
+  .qtext { font-size:17px; line-height:1.5; margin:0 0 14px; }
+  .choose { font-style:italic; color:var(--label); white-space:nowrap; }
+  .code { position:relative; border-left:2px solid #8b939e; background:#fafbfc; padding:10px 16px; margin:12px 0; overflow-x:auto; }
+  .code pre { margin:0; line-height:1.45; }
+  .code.main { padding-top:24px; }
+  .code.main::before { content:"main"; position:absolute; top:5px; left:16px; font-family:"SF Mono", Menlo, Consolas, monospace; font-size:12px; color:var(--label); }
+  .options { margin-top:18px; border-top:1px solid var(--hair); }
+  .opt { display:flex; gap:12px; align-items:flex-start; padding:11px 10px; border-bottom:1px solid var(--hair); cursor:pointer; line-height:1.45; }
+  .opt:hover { background:var(--soft); }
+  .opt.on { background:var(--sel); }
+  .opt input { pointer-events:none; margin-top:4px; width:17px; height:17px; flex:none; cursor:pointer; }
+  .opt .l { font-weight:600; width:22px; flex:none; }
+  .opt.locked { cursor:default; }
+  .opt.locked:hover { background:transparent; }
+  .opt.locked.on { background:var(--sel); }
+  .hint { color:var(--bad); font-size:14px; min-height:20px; margin-top:8px; }
+  table.review { border-collapse:collapse; width:100%; margin-top:8px; }
+  table.review th, table.review td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--hair); }
+  table.review th { font-size:14px; color:var(--label); font-weight:600; }
+  table.review tr.row { cursor:pointer; }
+  table.review tr.row:hover { background:var(--soft); }
+  .st-un { color:var(--bad); }
+  .st-mark { color:var(--accent); font-weight:600; }
+  .ok { color:var(--good); font-weight:600; }
+  .no { color:var(--bad); font-weight:600; }
+  .reviewbar { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 4px; }
+  .box { border:1px solid var(--hair); background:var(--soft); padding:14px 18px; margin:16px 0; line-height:1.5; }
+  .score { font-size:44px; font-weight:700; margin:8px 0; }
+  .verdict { font-size:22px; font-weight:700; }
+  .verdict.pass { color:var(--good); }
+  .verdict.fail { color:var(--bad); }
+  .dialog { position:fixed; inset:0; background:rgba(20,24,30,0.45); display:none; align-items:center; justify-content:center; padding:20px; }
+  .dialog.show { display:flex; }
+  .dialog .panel { background:#fff; max-width:720px; width:100%; max-height:85vh; overflow:auto; padding:22px 26px; border-radius:4px; box-shadow:0 10px 40px rgba(0,0,0,0.25); }
+  .dialog .actions { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+  input[type=text] { font:inherit; padding:7px 10px; border:1px solid #9aa3af; border-radius:3px; width:280px; }
+  .small { font-size:14px; color:var(--label); }
+  table.roomtable { width:auto; margin:4px 0 10px; font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; }
+  table.roomtable th, table.roomtable td { padding:3px 22px 3px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">Spring Professional 2V0-72.22 &middot; Final Mock Exam</div>
+  <div class="count" id="count"></div>
+  <div class="time" id="time"></div>
+</header>
+<main><div class="page" id="page"></div></main>
+<footer id="footer"></footer>
+
+<div class="dialog" id="dialog"><div class="panel" id="dialogPanel"></div></div>
+
+<script>
+"use strict";
+const QUESTIONS = [
+{
+"id": "b05",
+"section": "Transactions",
+"choose": 1,
+"html": "<code>LoanService</code> carries no stereotype annotation, <code>LoanConfig</code> creates it. <code>loan</code> is empty. <code>main</code> calls <code>lendAll(\"Ann\", \"\", \"Ben\")</code> on the bean from <code>context</code> and catches the exception. What does <code>loan</code> contain then?",
+"blocks": [
+{
+"main": false,
+"code": "public class LoanService {\n    private final JdbcTemplate jdbc;\n\n    public LoanService(JdbcTemplate jdbc) {\n        this.jdbc = jdbc;\n    }\n\n    @Transactional\n    public void lendAll(String... members) {\n        for (String member : members) {\n            if (member.isEmpty()) {\n                throw new IllegalArgumentException(\"empty\");\n            }\n            jdbc.update(\"insert into loan (member)\"\n                    + \" values (?)\", member);\n        }\n    }\n}\n\n@Configuration\npublic class LoanConfig {\n    @Bean\n    public LoanService loanService(JdbcTemplate jdbc) {\n        return new LoanService(jdbc);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "Nothing: the transaction around <code>lendAll</code> rolls back the row of Ann."
+},
+{
+"letter": "B",
+"html": "Only Ann: without <code>@Service</code> no proxy wraps <code>lendAll</code>."
+},
+{
+"letter": "C",
+"html": "Ann and Ben: the transaction only stops at the end of the method."
+},
+{
+"letter": "D",
+"html": "Nothing: the start fails, <code>@Transactional</code> needs a <code>@Component</code>."
+}
+],
+"h": "f4affaa860162daee3c39caecda6ed5e33d73937b57de1d2557548bbe1719460"
+},
+{
+"id": "b13",
+"section": "Spring Boot",
+"choose": 1,
+"html": "These are the three properties files of a Spring Boot 2.5 application. It starts with <code>--spring.profiles.active=winter</code>. What are <code>library.days</code> and <code>library.event</code>?",
+"blocks": [
+{
+"main": false,
+"code": "# application.properties\nspring.profiles.active=summer\nlibrary.days=14\n\n# application-summer.properties\nlibrary.days=21\nlibrary.event=reading\n\n# application-winter.properties\nlibrary.days=28"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>21</code> and <code>reading</code>"
+},
+{
+"letter": "B",
+"html": "<code>28</code> and <code>reading</code>"
+},
+{
+"letter": "C",
+"html": "<code>28</code> and <code>null</code>"
+},
+{
+"letter": "D",
+"html": "<code>14</code> and <code>null</code>"
+}
+],
+"h": "f3872d51c3b210f93d0294d3701177c7d57658155caa80fd8bfb4b8ce8c3d19b"
+},
+{
+"id": "c21",
+"section": "Actuator",
+"choose": 2,
+"html": "The application has <code>spring-boot-starter-actuator</code>, this bean and the properties below. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Component\npublic class CatalogHealthIndicator\n        implements HealthIndicator {\n    @Override\n    public Health health() {\n        return Health.up().withDetail(\"books\", 5).build();\n    }\n}\n\n# application.properties\nmanagement.endpoints.web.exposure.include=health,info\nmanagement.endpoint.health.show-details=always"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>GET /actuator/health</code> lists the component <code>catalog</code> with the detail <code>books</code>: 5."
+},
+{
+"letter": "B",
+"html": "<code>GET /actuator/metrics</code> gets 200 with the names of the metrics."
+},
+{
+"letter": "C",
+"html": "<code>GET /actuator/health/catalog</code> gets 404: a component has no path of its own."
+},
+{
+"letter": "D",
+"html": "<code>GET /actuator/health</code> lists the component <code>catalogHealthIndicator</code>."
+},
+{
+"letter": "E",
+"html": "<code>GET /actuator</code> gets 200 with links to <code>health</code> and <code>info</code>."
+}
+],
+"h": "53e8b41c6c988122e0939a94b27f31c5253a10441eb9a46f7633ba302dbacec1"
+},
+{
+"id": "a13",
+"section": "AOP",
+"choose": 2,
+"html": "<code>@EnableAspectJAutoProxy</code> is active, and <code>main</code> runs the three lines below. Which two calls print a <code>trace</code> line?",
+"blocks": [
+{
+"main": false,
+"code": "@Aspect\n@Component\npublic class TraceAspect {\n    @Before(\"execution(* *..LoanService.*(..))\")\n    public void trace(JoinPoint jp) {\n        System.out.println(\"trace \"\n                + jp.getSignature().getName());\n    }\n}\n\n@Component\npublic class LoanService {\n    public void lend(String member) { check(member); }\n    public void check(String member) { }\n}\n\n@Component\npublic class Desk {\n    @Autowired\n    private LoanService service;\n    public void open() { service.lend(\"Ann\"); }\n}"
+},
+{
+"main": true,
+"code": "context.getBean(Desk.class).open();\nnew LoanService().lend(\"Ben\");\ncontext.getBean(LoanService.class).check(\"Cid\");"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The call of <code>check</code> inside <code>lend</code> for <code>Ann</code>."
+},
+{
+"letter": "B",
+"html": "The call of <code>lend</code> for <code>Ben</code>."
+},
+{
+"letter": "C",
+"html": "The call of <code>lend</code> for <code>Ann</code> from <code>Desk</code>."
+},
+{
+"letter": "D",
+"html": "The call of <code>check</code> inside <code>lend</code> for <code>Ben</code>."
+},
+{
+"letter": "E",
+"html": "The call of <code>check</code> for <code>Cid</code> from <code>main</code>."
+}
+],
+"h": "fe103379f47eac8942d3bb41e95bdd8ca199d551a5a90ee1b94e5c4833f8b13d"
+},
+{
+"id": "a09",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "The context starts with <code>Catalog</code> and <code>Shelf</code>. <code>main</code> prints <code>shelf.second + \" \" + shelf.full + \" \" + shelf.text</code>. What is printed?",
+"blocks": [
+{
+"main": false,
+"code": "@Component(\"catalog\")\npublic class Catalog {\n    public List<String> getTitles() {\n        return List.of(\"Dune\", \"Emma\", \"Ulysses\");\n    }\n}\n\n@Component\npublic class Shelf {\n    @Value(\"#{catalog.titles[1]}\")\n    public String second;\n\n    @Value(\"#{catalog.titles.size() > 2}\")\n    public boolean full;\n\n    @Value(\"#{'catalog.titles'}\")\n    public String text;\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>Emma true catalog.titles</code>"
+},
+{
+"letter": "B",
+"html": "<code>Dune true [Dune, Emma, Ulysses]</code>"
+},
+{
+"letter": "C",
+"html": "<code>Emma false catalog.titles</code>"
+},
+{
+"letter": "D",
+"html": "<code>Emma true [Dune, Emma, Ulysses]</code>"
+}
+],
+"h": "83ad5f469e5487aeb22abe31fcae8daf4b45346064504b6fe1d354514cd74d6b"
+},
+{
+"id": "a14",
+"section": "AOP",
+"choose": 2,
+"html": "<code>@EnableAspectJAutoProxy(proxyTargetClass = true)</code> is active. Which two pointcuts match the call of <code>find</code>, but not the call of <code>reindex</code>?",
+"blocks": [
+{
+"main": false,
+"code": "package library.service;\npublic interface Catalog {\n    String find(long id);\n}\n\npackage library.service;\n@Component\npublic class DbCatalog implements Catalog {\n    public String find(long id) { return \"Dune\"; }\n    public void reindex() { }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>within(library.service.Catalog+)</code>"
+},
+{
+"letter": "B",
+"html": "<code>execution(* library.service.Catalog.*(..))</code>"
+},
+{
+"letter": "C",
+"html": "<code>execution(* library.service.DbCatalog.*(..))</code>"
+},
+{
+"letter": "D",
+"html": "<code>within(library.service.Catalog)</code>"
+},
+{
+"letter": "E",
+"html": "<code>execution(* find(..))</code>"
+}
+],
+"h": "4a95dce09537680c17aa7242bebfcd870bcae573790f904cb30e766abd928c05"
+},
+{
+"id": "c18",
+"section": "Security",
+"choose": 1,
+"html": "The application has <code>spring-boot-starter-security</code>, a <code>@RestController</code> for <code>GET /books</code> and only this security configuration. A client without credentials sends <code>GET /books</code> with <code>Accept: application/json</code>. What does it get?",
+"blocks": [
+{
+"main": false,
+"code": "@Configuration\npublic class SecurityConfig\n        extends WebSecurityConfigurerAdapter {\n    @Override\n    protected void configure(HttpSecurity http)\n            throws Exception {\n        http.httpBasic();\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "401: Boot still asks every request to log in."
+},
+{
+"letter": "B",
+"html": "302 to <code>/login</code>."
+},
+{
+"letter": "C",
+"html": "200 with the books."
+},
+{
+"letter": "D",
+"html": "The application does not start: <code>configure</code> sets no rules."
+}
+],
+"h": "9f0c6e76a879f7ccfa55bb8d89e792eb66d0b008064a456a0619173f553b92d6"
+},
+{
+"id": "b16",
+"section": "Spring Boot",
+"choose": 2,
+"html": "The application defines these two <code>DataSource</code> beans and no other bean of its own. Which two statements are true after the start?",
+"blocks": [
+{
+"main": false,
+"code": "@Configuration\npublic class DataConfig {\n    @Bean\n    @Primary\n    public DataSource mainDataSource() {\n        return DataSourceBuilder.create()\n                .url(\"jdbc:h2:mem:main\").build();\n    }\n\n    @Bean\n    public DataSource archiveDataSource() {\n        return DataSourceBuilder.create()\n                .url(\"jdbc:h2:mem:archive\").build();\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The start fails: Boot cannot handle two <code>DataSource</code> beans."
+},
+{
+"letter": "B",
+"html": "Boot creates no <code>DataSource</code> of its own."
+},
+{
+"letter": "C",
+"html": "Boot's <code>JdbcTemplate</code> works on <code>mainDataSource</code>."
+},
+{
+"letter": "D",
+"html": "Boot creates no <code>JdbcTemplate</code>, because there are two <code>DataSource</code> beans."
+},
+{
+"letter": "E",
+"html": "Boot's <code>JdbcTemplate</code> works on <code>archiveDataSource</code>, the last one declared."
+}
+],
+"h": "3524a80452f4bf41da7313072282eff3066a1bc44f219d164375547155661364"
+},
+{
+"id": "b09",
+"section": "Transactions",
+"choose": 1,
+"html": "<code>LoanService.lend</code> has <code>@Transactional</code> and inserts one row into <code>loan</code>. <code>loan</code> is empty before the test class runs. What does <code>loan</code> contain after the test class?",
+"blocks": [
+{
+"main": false,
+"code": "@SpringBootTest\n@Transactional\n@Commit\n@TestMethodOrder(MethodOrderer.OrderAnnotation.class)\nclass LoanServiceTest {\n    @Autowired private LoanService service;\n\n    @Test\n    @Order(1)\n    void lendsAnn() {\n        service.lend(\"Ann\");\n    }\n\n    @Test\n    @Order(2)\n    @Rollback\n    void lendsBen() {\n        service.lend(\"Ben\");\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "Ann and Ben"
+},
+{
+"letter": "B",
+"html": "Only Ann"
+},
+{
+"letter": "C",
+"html": "Only Ben"
+},
+{
+"letter": "D",
+"html": "Nothing"
+}
+],
+"h": "6c3b5533cc16e1acde98b55cf14085af7e4d6b6baa1231665009e4bd16415989"
+},
+{
+"id": "a15",
+"section": "AOP",
+"choose": 1,
+"html": "An aspect has an advice for <code>execution(* library..*Service.*(.., String))</code>. For which methods does the advice run?",
+"blocks": [
+{
+"main": false,
+"code": "package library.service;\n@Component\npublic class LoanService {\n    public void lend(String member) { }\n    public void renew(long id, String member) { }\n    public void find(String title, int max) { }\n}\n\npackage library.service;\n@Component\npublic class Catalog {\n    public void add(String title) { }\n}\n\npackage library.service.report;\n@Component\npublic class ReportService {\n    public void print(String text) { }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>lend</code> and <code>add</code>"
+},
+{
+"letter": "B",
+"html": "<code>lend</code>, <code>renew</code> and <code>find</code>"
+},
+{
+"letter": "C",
+"html": "<code>lend</code> and <code>renew</code>"
+},
+{
+"letter": "D",
+"html": "<code>lend</code>, <code>renew</code> and <code>print</code>"
+}
+],
+"h": "d28ac221e59a6f60e4e4d88db72a8b799050df4ceede4118f4c9f1ea15188c38"
+},
+{
+"id": "b20",
+"section": "JPA and Spring Data",
+"choose": 2,
+"html": "The project uses <code>spring-boot-starter-data-jpa</code>. <code>Book</code> is an entity mapped to the table <code>book</code>, and <code>toString()</code> returns the title. The table holds its five starting rows. Which two statements are true?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": false,
+"code": "public interface BookRepository\n        extends JpaRepository<Book, Long> {\n    @Query(value = \"select * from book where copies > ?1\"\n            + \" order by copies\", nativeQuery = true)\n    List<Book> inStock(int min);\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>inStock(1)</code> returns Persuasion, Dune and Solaris, in this order."
+},
+{
+"letter": "B",
+"html": "The context does not start: <code>book</code> is a table, and a query names entities."
+},
+{
+"letter": "C",
+"html": "<code>?1</code> stays empty: a native query only takes named parameters."
+},
+{
+"letter": "D",
+"html": "<code>inStock(1)</code> returns <code>Object[]</code> rows instead of <code>Book</code> objects."
+},
+{
+"letter": "E",
+"html": "With <code>copis</code> for <code>copies</code> in the SQL, the context still starts and the call throws."
+}
+],
+"h": "1731b654ec5945d4a8ad7cf176fa18b5e1943afc401fc0bb455f181ede6269a6"
+},
+{
+"id": "c22",
+"section": "Actuator",
+"choose": 1,
+"html": "The application has <code>spring-boot-starter-actuator</code> and <code>spring-boot-starter-security</code>, no security configuration of its own and no <code>management.*</code> property. A client without credentials sends <code>GET /actuator/health</code> and <code>GET /actuator/info</code> with <code>Accept: application/json</code>. What does it get?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "200, then 401"
+},
+{
+"letter": "B",
+"html": "401, then 401"
+},
+{
+"letter": "C",
+"html": "200, then 404"
+},
+{
+"letter": "D",
+"html": "200, then 200"
+}
+],
+"h": "48d2929e16bd668b4228838d9bf73e3303cffaece88672d67f58fda3ead10f18"
+},
+{
+"id": "c15",
+"section": "Security",
+"choose": 2,
+"html": "The application has <code>spring-boot-starter-security</code>, a <code>@RestController</code> for <code>GET /books</code> and no security configuration of its own. <code>application.properties</code> contains the lines below. Clients send <code>GET /books</code> with <code>Accept: application/json</code>, some with HTTP Basic. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "spring.security.user.name=clerk\nspring.security.user.password=pw\nspring.security.user.roles=LIBRARIAN"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>clerk</code> with the password <code>pw</code> gets 200."
+},
+{
+"letter": "B",
+"html": "A client without credentials gets 401."
+},
+{
+"letter": "C",
+"html": "<code>user</code> with the password <code>pw</code> gets 200."
+},
+{
+"letter": "D",
+"html": "<code>clerk</code> with the password <code>pw</code> gets 403."
+},
+{
+"letter": "E",
+"html": "The application does not start."
+}
+],
+"h": "2a4408a7d13eda7b2c87ebd3473c974b438660ef3fd2d95fa734a6481fba541e"
+},
+{
+"id": "b18",
+"section": "JPA and Spring Data",
+"choose": 1,
+"html": "The project uses <code>spring-boot-starter-data-jpa</code>. <code>Book</code> is an entity with the properties <code>title</code>, <code>author</code> and <code>copies</code>, and <code>toString()</code> returns the title. The table holds its five starting rows, and the result comes in the order of the ids. What does <code>main</code> print?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": false,
+"code": "public interface BookRepository\n        extends JpaRepository<Book, Long> {\n    List<Book> findByAuthorOrCopiesGreaterThan(\n            String author, int min);\n}"
+},
+{
+"main": true,
+"code": "BookRepository books = context.getBean(BookRepository.class);\nSystem.out.println(\n        books.findByAuthorOrCopiesGreaterThan(\"Austen\", 3));"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>[Emma, Persuasion]</code>"
+},
+{
+"letter": "B",
+"html": "<code>[Dune, Emma, Persuasion, Solaris]</code>"
+},
+{
+"letter": "C",
+"html": "<code>[Emma, Persuasion, Solaris]</code>"
+},
+{
+"letter": "D",
+"html": "Nothing: a derived query cannot combine <code>Or</code> with <code>GreaterThan</code>."
+}
+],
+"h": "f4665b278e84c81b86f94c47b3274c8dcb2da7779a9617189d3c48068e40cb02"
+},
+{
+"id": "a04",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "<code>LoanService</code> carries no annotation on the class. The context starts with <code>AppConfig</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "public class LoanService {\n    @Autowired\n    private Catalog catalog;\n    private final Clock clock;\n\n    public LoanService(Clock clock) { this.clock = clock; }\n\n    @PostConstruct\n    public void init() {\n        System.out.println(\"init \" + (catalog != null));\n    }\n}\n\n@Configuration\npublic class AppConfig {\n    @Bean public Catalog catalog() { return new Catalog(); }\n    @Bean public Clock clock() { return Clock.systemUTC(); }\n\n    @Bean\n    public LoanService loanService(Clock clock) {\n        return new LoanService(clock);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The program prints <code>init true</code>."
+},
+{
+"letter": "B",
+"html": "<code>init()</code> does not run: <code>@PostConstruct</code> needs a <code>@Component</code> class."
+},
+{
+"letter": "C",
+"html": "<code>catalog</code> stays <code>null</code>, because <code>new</code> bypasses the container."
+},
+{
+"letter": "D",
+"html": "The start fails: a class with <code>@Autowired</code> fields must be a <code>@Component</code>."
+},
+{
+"letter": "E",
+"html": "Spring fills <code>catalog</code> after <code>loanService()</code> has returned the object."
+}
+],
+"h": "4b9c27d1c92514db0b9651bad6ce19cfeb735bfb7ad0986c0702c7d276ac60f1"
+},
+{
+"id": "c13",
+"section": "Testing",
+"choose": 1,
+"html": "<code>GET /books/{id}</code> returns <code>ResponseEntity.ok(\"Dune\")</code> for id 1 and <code>ResponseEntity.notFound().build()</code> for every other id. What happens when the test runs?",
+"blocks": [
+{
+"main": false,
+"code": "@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)\nclass BookApiTest {\n    @Autowired\n    TestRestTemplate rest;\n\n    @Test\n    void missingBook() {\n        ResponseEntity<String> r =\n                rest.getForEntity(\"/books/9\", String.class);\n        System.out.println(r.getStatusCodeValue()\n                + \" \" + r.getBody());\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "It prints <code>404 null</code>, and the test passes."
+},
+{
+"letter": "B",
+"html": "It fails with an <code>HttpClientErrorException.NotFound</code>."
+},
+{
+"letter": "C",
+"html": "It fails: there is no bean of type <code>TestRestTemplate</code>."
+},
+{
+"letter": "D",
+"html": "It prints <code>404</code> and a JSON error body."
+}
+],
+"h": "adc6592a276460e7ad316c0e102fa0b655f5d8e13416772bc6d946f128ad2fc0"
+},
+{
+"id": "c04",
+"section": "Spring MVC and REST",
+"choose": 1,
+"html": "The application has one controller with <code>@GetMapping(\"/books\")</code> and no error handling of its own. A browser sends <code>GET /book</code> with <code>Accept: text/html</code>. A REST client sends <code>GET /book</code> with <code>Accept: application/json</code>. What do they get?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "Both get 404 with an empty body."
+},
+{
+"letter": "B",
+"html": "Browser: 404 with an HTML error page. Client: 404 with JSON that holds <code>status</code>, <code>error</code> and <code>path</code>."
+},
+{
+"letter": "C",
+"html": "Both get 404 with JSON that holds <code>status</code>, <code>error</code> and <code>path</code>."
+},
+{
+"letter": "D",
+"html": "Browser: 302 to <code>/error</code>, which shows a page. Client: 404 with an empty body."
+}
+],
+"h": "cb087abe2f80fd7fa0f26932da934feb271b66df27a6df692ff81a8a8b431fae"
+},
+{
+"id": "b19",
+"section": "JPA and Spring Data",
+"choose": 2,
+"html": "The project uses <code>spring-boot-starter-data-jpa</code>. <code>Book</code> is an entity with the properties <code>title</code>, <code>author</code> and <code>copies</code>. The table holds its five starting rows. Which two statements about <code>BookRepository</code> are true?",
+"blocks": [
+{
+"main": false,
+"code": "public interface BookRepository\n        extends Repository<Book, Long> {\n    List<Book> findByAuthor(String author);\n\n    long count();\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "No bean is created: Spring Data only implements interfaces that extend <code>CrudRepository</code>."
+},
+{
+"letter": "B",
+"html": "The context does not start: Spring Data cannot derive a query for <code>count()</code>."
+},
+{
+"letter": "C",
+"html": "<code>books.save(book)</code> compiles, because every repository inherits <code>save()</code>."
+},
+{
+"letter": "D",
+"html": "<code>findByAuthor(\"Austen\")</code> returns Emma and Persuasion."
+},
+{
+"letter": "E",
+"html": "<code>count()</code> returns <code>5</code>."
+}
+],
+"h": "e179cf330e2331659f7a1bde92ff7a2b52a8780095a9952553dac5ae32262b24"
+},
+{
+"id": "a12",
+"section": "AOP",
+"choose": 1,
+"html": "<code>@EnableAspectJAutoProxy</code> is active. <code>main</code> prints <code>service.lend(\"ann\")</code>. What is printed?",
+"blocks": [
+{
+"main": false,
+"code": "@Aspect\n@Component\npublic class UpperAspect {\n    @Around(\"execution(* *..LoanService.lend(..))\")\n    public Object upper(ProceedingJoinPoint pjp)\n            throws Throwable {\n        Object[] args = pjp.getArgs();\n        args[0] = ((String) args[0]).toUpperCase();\n        return pjp.proceed();\n    }\n}\n\n@Component\npublic class LoanService {\n    public String lend(String member) {\n        return \"lent to \" + member;\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>lent to ANN</code>: the advice changed the argument before the call."
+},
+{
+"letter": "B",
+"html": "<code>lent to ann</code>: the method still gets the original argument."
+},
+{
+"letter": "C",
+"html": "Nothing: an advice may not write into the array of <code>getArgs()</code>."
+},
+{
+"letter": "D",
+"html": "<code>lent to null</code>: <code>proceed()</code> without arguments passes none."
+}
+],
+"h": "0bb7c21061fd72fc8f0440b4b3a5986b6009fd5cfbaa2c98da8dc90b77148dc5"
+},
+{
+"id": "c12",
+"section": "Testing",
+"choose": 2,
+"html": "<code>BookController</code> has <code>@GetMapping(\"/books/{id}\")</code> and returns <code>catalog.find(id)</code>, a <code>Book</code> with <code>title</code> and <code>author</code>. Which two expectations pass?",
+"blocks": [
+{
+"main": false,
+"code": "@WebMvcTest(BookController.class)\nclass BookControllerTest {\n    @Autowired\n    MockMvc mvc;\n    @MockBean\n    Catalog catalog;\n\n    @BeforeEach\n    void stub() {\n        given(catalog.find(1))\n                .willReturn(new Book(\"Dune\", \"Herbert\"));\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>mvc.perform(get(\"/books/1\"))</code> <code>.andExpect(content().string(\"Dune\"))</code>"
+},
+{
+"letter": "B",
+"html": "<code>mvc.perform(get(\"/books/2\"))</code> <code>.andExpect(status().isNotFound())</code>"
+},
+{
+"letter": "C",
+"html": "<code>mvc.perform(get(\"/books/2\"))</code> <code>.andExpect(jsonPath(\"$.title\").value(\"Dune\"))</code>"
+},
+{
+"letter": "D",
+"html": "<code>mvc.perform(get(\"/books/1\"))</code> <code>.andExpect(jsonPath(\"$.title\").value(\"Dune\"))</code>"
+},
+{
+"letter": "E",
+"html": "<code>mvc.perform(get(\"/books/2\"))</code> <code>.andExpect(status().isOk())</code>"
+}
+],
+"h": "34a3933074457df92abd692cee1c1fa9017194549760bec59d4f7f7e6827be4d"
+},
+{
+"id": "a05",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "<code>main</code> creates the context with <code>Archive</code> and <code>Catalog</code>, prints <code>ready</code> and closes the context. What does the program print?",
+"blocks": [
+{
+"main": false,
+"code": "@Component\n@Lazy\npublic class Archive {\n    public Archive() { System.out.println(\"archive up\"); }\n\n    @PreDestroy\n    public void down() { System.out.println(\"archive down\"); }\n}\n\n@Component\npublic class Catalog {\n    @PostConstruct\n    public void up() { System.out.println(\"catalog up\"); }\n\n    @PreDestroy\n    public void down() { System.out.println(\"catalog down\"); }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>archive up</code>, <code>catalog up</code>, <code>ready</code>, <code>catalog down</code>, <code>archive down</code>"
+},
+{
+"letter": "B",
+"html": "<code>catalog up</code>, <code>ready</code>, <code>catalog down</code>"
+},
+{
+"letter": "C",
+"html": "<code>catalog up</code>, <code>ready</code>, <code>archive up</code>, <code>archive down</code>, <code>catalog down</code>"
+},
+{
+"letter": "D",
+"html": "<code>catalog up</code>, <code>ready</code>"
+}
+],
+"h": "b24f060c9ffaeb24bb58a70c6f716b82d398b4fa9adbfcc63b647ae542c69690"
+},
+{
+"id": "b12",
+"section": "Spring Boot",
+"choose": 1,
+"html": "A Boot 2.5 project has <code>spring-boot-starter-jdbc</code>, but no JDBC driver and no embedded database on the class path. No <code>spring.datasource.*</code> key is set. A <code>@Repository</code> injects the <code>JdbcTemplate</code>. What happens at the start?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "The start fails: Boot finds no URL and no embedded database for the <code>DataSource</code>."
+},
+{
+"letter": "B",
+"html": "The application starts on an in-memory H2 database that the starter brings along."
+},
+{
+"letter": "C",
+"html": "The application starts, and the first query throws a <code>DataAccessException</code>."
+},
+{
+"letter": "D",
+"html": "The application starts, and the repository gets <code>null</code> as its <code>JdbcTemplate</code>."
+}
+],
+"h": "9b630492a0611e8f9901e94110dcb6c82203184af1e06dcea5321b0806fc798e"
+},
+{
+"id": "a07",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "<code>library.properties</code> contains only the line <code>loan.days=21</code>. The file <code>holiday.properties</code> does not exist. The context starts with <code>AppConfig</code> and <code>LoanPolicy</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Configuration\n@PropertySource(\"classpath:library.properties\")\n@PropertySource(value = \"classpath:holiday.properties\",\n        ignoreResourceNotFound = true)\npublic class AppConfig { }\n\n@Component\npublic class LoanPolicy {\n    @Value(\"${loan.days:14}\")\n    private int days;\n\n    @Value(\"${loan.fee:0.5}\")\n    private double fee;\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The start fails: <code>holiday.properties</code> cannot be found."
+},
+{
+"letter": "B",
+"html": "<code>days</code> is <code>14</code>: the default after the colon wins over the file."
+},
+{
+"letter": "C",
+"html": "<code>days</code> is <code>21</code>, the value from <code>library.properties</code>."
+},
+{
+"letter": "D",
+"html": "<code>fee</code> is <code>0.5</code>, the default after the colon."
+},
+{
+"letter": "E",
+"html": "The start fails: no file contains <code>loan.fee</code>."
+}
+],
+"h": "66d8433096cb0f870354439b95a33ea691168a58789c486a9563869848af77c3"
+},
+{
+"id": "c20",
+"section": "Actuator",
+"choose": 1,
+"html": "The application has <code>spring-boot-starter-actuator</code>. <code>application.properties</code> contains <code>management.server.port=8081</code>. A client sends <code>GET http://localhost:8080/actuator/health</code> and <code>GET http://localhost:8081/actuator/health</code>. What does it get?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "200 and 200"
+},
+{
+"letter": "B",
+"html": "200 and 404"
+},
+{
+"letter": "C",
+"html": "404 and 404"
+},
+{
+"letter": "D",
+"html": "404 and 200"
+}
+],
+"h": "117dd9f9fb0bb46391029c49f276999773230e5eb49cc5e317244bfe93815f1a"
+},
+{
+"id": "c19",
+"section": "Security",
+"choose": 2,
+"html": "A configuration class carries <code>@EnableGlobalMethodSecurity(securedEnabled = true)</code>. Each test is a method of a <code>@SpringBootTest</code> class that calls <code>close(1)</code> on the injected <code>LoanService</code>. Which two tests pass?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class LoanService {\n    @Secured({\"ROLE_LIBRARIAN\", \"ROLE_ADMIN\"})\n    public String close(long id) {\n        return \"closed \" + id;\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "A test with <code>@WithMockUser</code>"
+},
+{
+"letter": "B",
+"html": "A test with <code>@WithMockUser(authorities = \"LIBRARIAN\")</code>"
+},
+{
+"letter": "C",
+"html": "A test with <code>@WithMockUser(roles = \"ADMIN\")</code>"
+},
+{
+"letter": "D",
+"html": "A test with <code>@WithMockUser(roles = {\"MEMBER\", \"LIBRARIAN\"})</code>"
+},
+{
+"letter": "E",
+"html": "None: <code>@Secured</code> with two values needs both of them."
+}
+],
+"h": "ba15e3575450fe1f9fc3eee6f793c0e8ea9fd1e3b0d9dfa1e281cb5daf40bc37"
+},
+{
+"id": "a11",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "The context starts with <code>Catalog</code>, <code>LoanService</code> and a configuration class that declares a <code>Clock</code> bean. What does <code>check()</code> return?",
+"blocks": [
+{
+"main": false,
+"code": "@Component\npublic class Catalog { }\n\n@Component\npublic class LoanService {\n    @Autowired\n    private static Catalog catalog;\n\n    @Autowired\n    private Clock clock;\n\n    public String check() {\n        return (catalog != null) + \" \" + (clock != null);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>true true</code>"
+},
+{
+"letter": "B",
+"html": "Nothing: the start fails, <code>@Autowired</code> is not allowed on a <code>static</code> field."
+},
+{
+"letter": "C",
+"html": "<code>false true</code>"
+},
+{
+"letter": "D",
+"html": "<code>true false</code>"
+}
+],
+"h": "5883982eb3a775912dc1b3519db8dde11b1c033b66e4daaf267436d3317000ec"
+},
+{
+"id": "b11",
+"section": "Spring Boot",
+"choose": 2,
+"html": "This is the main class of a Spring Boot 2.5 application. Which two statements are true after the start?",
+"blocks": [
+{
+"main": false,
+"code": "@SpringBootApplication\npublic class LibraryApplication {\n    @Bean\n    public Clock clock() {\n        return Clock.systemUTC();\n    }\n\n    public static void main(String[] args) {\n        SpringApplication.run(LibraryApplication.class, args);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The start fails: <code>@Bean</code> needs <code>@Configuration</code> on the class."
+},
+{
+"letter": "B",
+"html": "There is no <code>Clock</code> bean, the method is ignored."
+},
+{
+"letter": "C",
+"html": "The context holds a <code>Clock</code> bean named <code>clock</code>."
+},
+{
+"letter": "D",
+"html": "<code>context.getBean(LibraryApplication.class)</code> throws an exception."
+},
+{
+"letter": "E",
+"html": "The context holds a bean of type <code>LibraryApplication</code>."
+}
+],
+"h": "2953679b4439fee661dab7635a62a0dc7ec4ddc35e2e0187dcda6f295333a2f8"
+},
+{
+"id": "b01",
+"section": "JDBC",
+"choose": 1,
+"html": "<code>Book</code> has a constructor and the getters <code>getTitle()</code>, <code>getAuthor()</code> and <code>getCopies()</code>, but no setters. The table holds its five starting rows. What does <code>main</code> print?",
+"blocks": [
+{
+"main": false,
+"code": "@Repository\npublic class BookWriter {\n    @Autowired private NamedParameterJdbcTemplate named;\n\n    public int add(Book book) {\n        return named.update(\"insert into book\"\n                + \" (title, author, copies)\"\n                + \" values (:title, :author, :copies)\",\n                new BeanPropertySqlParameterSource(book));\n    }\n}"
+},
+{
+"main": true,
+"code": "BookWriter writer = context.getBean(BookWriter.class);\nint rows = writer.add(new Book(\"Hobbit\", \"Tolkien\", 2));\nInteger all = jdbc.queryForObject(\n        \"select count(*) from book\", Integer.class);\nSystem.out.println(rows + \" \" + all);"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "Nothing: the start fails, because Boot creates no <code>NamedParameterJdbcTemplate</code>."
+},
+{
+"letter": "B",
+"html": "<code>1 6</code>: the parameter source reads each value through its getter."
+},
+{
+"letter": "C",
+"html": "Nothing: <code>add</code> throws, because the parameter source needs setters on <code>Book</code>."
+},
+{
+"letter": "D",
+"html": "<code>0 5</code>: named parameters are only filled from a <code>Map</code>."
+}
+],
+"h": "4d2380872c1eb58eecb01d7fdd551b5be644586340db2a4a681d699f975cca40"
+},
+{
+"id": "a18",
+"section": "AOP",
+"choose": 2,
+"html": "<code>@EnableAspectJAutoProxy</code> is active. <code>main</code> calls <code>titles()</code>, <code>first()</code> and <code>none()</code> on the <code>Catalog</code> bean and catches the exception. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Aspect\n@Component\npublic class CountAspect {\n    @AfterReturning(\n        pointcut = \"execution(* *..Catalog.*(..))\",\n        returning = \"result\")\n    public void count(List<?> result) {\n        System.out.println(\"count \" + result.size());\n    }\n}\n\n@Component\npublic class Catalog {\n    public List<String> titles() {\n        return List.of(\"Dune\", \"Emma\");\n    }\n    public String first() { return \"Dune\"; }\n    public List<String> none() {\n        throw new IllegalStateException(\"closed\");\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>titles()</code> prints <code>count 2</code>."
+},
+{
+"letter": "B",
+"html": "<code>first()</code> throws a <code>ClassCastException</code>, because the advice expects a list."
+},
+{
+"letter": "C",
+"html": "<code>first()</code> returns <code>Dune</code> without a <code>count</code> line."
+},
+{
+"letter": "D",
+"html": "<code>none()</code> prints <code>count 0</code> before the exception reaches <code>main</code>."
+},
+{
+"letter": "E",
+"html": "The start fails: the <code>returning</code> parameter must be of type <code>Object</code>."
+}
+],
+"h": "d63e78ed1ece8414595a1967dca06167949757df618db84b723c31027c24fa7f"
+},
+{
+"id": "b15",
+"section": "Spring Boot",
+"choose": 1,
+"html": "<code>PoolSettings</code> comes from a library and carries no annotation. <code>application.properties</code> holds <code>library.pool.size=12</code>. What does <code>context.getBean(PoolSettings.class).getSize()</code> return?",
+"blocks": [
+{
+"main": false,
+"code": "public class PoolSettings {\n    private int size = 5;\n\n    public int getSize() { return size; }\n    public void setSize(int size) { this.size = size; }\n}\n\n@Configuration\npublic class PoolConfig {\n    @Bean\n    @ConfigurationProperties(prefix = \"library.pool\")\n    public PoolSettings poolSettings() {\n        return new PoolSettings();\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>5</code>: on a <code>@Bean</code> method <code>@ConfigurationProperties</code> is ignored."
+},
+{
+"letter": "B",
+"html": "<code>12</code>: Boot binds the properties to the object the method returns."
+},
+{
+"letter": "C",
+"html": "Nothing: the start fails, the annotation is only allowed on a class."
+},
+{
+"letter": "D",
+"html": "Nothing: the start fails without <code>@EnableConfigurationProperties</code>."
+}
+],
+"h": "ed8a30cfe3f7c9f62bd738a147b4d5ca6dcf4b754518c65c809af203fe67c450"
+},
+{
+"id": "c02",
+"section": "Spring MVC and REST",
+"choose": 1,
+"html": "A client sends <code>GET /books/new</code>. What does it get?",
+"blocks": [
+{
+"main": false,
+"code": "@RestController\npublic class BookController {\n    @GetMapping(\"/books/{id}\")\n    public String find(@PathVariable String id) {\n        return \"book \" + id;\n    }\n\n    @GetMapping(\"/books/new\")\n    public String form() {\n        return \"form\";\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "200 with <code>form</code>"
+},
+{
+"letter": "B",
+"html": "200 with <code>book new</code>"
+},
+{
+"letter": "C",
+"html": "It does not start: two mappings match."
+},
+{
+"letter": "D",
+"html": "<code>book new</code> or <code>form</code>, by the order of the methods."
+}
+],
+"h": "5ca8bb6868c8bc1d6439a5ea38b01331938dcde2c5abac55aa06e152c3b83db2"
+},
+{
+"id": "b07",
+"section": "Transactions",
+"choose": 2,
+"html": "Both tables are empty. <code>main</code> calls <code>lend(\"Ann\")</code> and catches the exception. With which two values in place of <code>???</code> does <code>log</code> insert its row and lose it again in the rollback of <code>lend</code>?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class LoanService {\n    @Autowired private JdbcTemplate jdbc;\n    @Autowired private AuditService audit;\n\n    @Transactional\n    public void lend(String member) {\n        jdbc.update(\"insert into loan (member)\"\n                + \" values (?)\", member);\n        audit.log(\"lent to \" + member);\n        throw new IllegalStateException(\"card expired\");\n    }\n}\n\n@Service\npublic class AuditService {\n    @Autowired private JdbcTemplate jdbc;\n\n    @Transactional(propagation = Propagation.???)\n    public void log(String text) {\n        jdbc.update(\"insert into audit (text)\"\n                + \" values (?)\", text);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>REQUIRES_NEW</code>"
+},
+{
+"letter": "B",
+"html": "<code>MANDATORY</code>"
+},
+{
+"letter": "C",
+"html": "<code>NOT_SUPPORTED</code>"
+},
+{
+"letter": "D",
+"html": "<code>NEVER</code>"
+},
+{
+"letter": "E",
+"html": "<code>SUPPORTS</code>"
+}
+],
+"h": "f49d8e5f36c372328053456f4c0d791d39e1f7f27f73e764932a8a420f699bd9"
+},
+{
+"id": "c08",
+"section": "Spring MVC and REST",
+"choose": 1,
+"html": "<code>builder</code> is the <code>RestTemplateBuilder</code> that Spring Boot provides. <code>GET /books/1</code> answers with the JSON of the book Dune. What does the code print?",
+"blocks": [
+{
+"main": false,
+"code": "RestTemplate a = builder\n        .rootUri(\"http://localhost:8080\").build();\nRestTemplate b = new RestTemplate();\n\nSystem.out.println(\n        a.getForObject(\"/books/1\", Book.class).getTitle());\nSystem.out.println(\n        b.getForObject(\"/books/1\", Book.class).getTitle());"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>Dune</code>, then <code>Dune</code>"
+},
+{
+"letter": "B",
+"html": "<code>Dune</code>, then an <code>IllegalArgumentException</code>: the URI is not absolute."
+},
+{
+"letter": "C",
+"html": "An <code>IllegalArgumentException</code> already in the first call."
+},
+{
+"letter": "D",
+"html": "<code>Dune</code>, then an <code>HttpClientErrorException.NotFound</code>."
+}
+],
+"h": "6f8360c7beadcfcb9a82767fa5c876e91a7aea0044f96886fc33f15dc9f0f206"
+},
+{
+"id": "a06",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "<code>main</code> creates the context with <code>Stamp</code> and <code>LoanForm</code>, prints <code>ready</code> and then calls <code>context.getBean(LoanForm.class)</code> twice. What does the program print?",
+"blocks": [
+{
+"main": false,
+"code": "@Component\npublic class Stamp implements BeanPostProcessor {\n    @Override\n    public Object postProcessBeforeInitialization(\n            Object bean, String name) {\n        if (bean instanceof LoanForm) {\n            System.out.println(\"stamp \" + name);\n        }\n        return bean;\n    }\n}\n\n@Component\n@Scope(\"prototype\")\npublic class LoanForm { }"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>stamp loanForm</code>, <code>ready</code>"
+},
+{
+"letter": "B",
+"html": "<code>ready</code>, <code>stamp loanForm</code>"
+},
+{
+"letter": "C",
+"html": "<code>stamp loanForm</code>, <code>ready</code>, <code>stamp loanForm</code>, <code>stamp loanForm</code>"
+},
+{
+"letter": "D",
+"html": "<code>ready</code>, <code>stamp loanForm</code>, <code>stamp loanForm</code>"
+}
+],
+"h": "b1b156100034885f92d2d59709f384054d93b903987fb005ec34e980a597e097"
+},
+{
+"id": "c05",
+"section": "Spring MVC and REST",
+"choose": 2,
+"html": "A client sends <code>GET /books/1</code> and <code>GET /books/9</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@RestController\npublic class BookController {\n    private final Map<Long, Book> books =\n            Map.of(1L, new Book(\"Dune\", \"Herbert\"));\n\n    @GetMapping(\"/books/{id}\")\n    public ResponseEntity<Book> find(@PathVariable long id) {\n        Optional<Book> book =\n                Optional.ofNullable(books.get(id));\n        return ResponseEntity.of(book);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>/books/9</code>: 200 with an empty body."
+},
+{
+"letter": "B",
+"html": "<code>/books/9</code>: 404 with an empty body."
+},
+{
+"letter": "C",
+"html": "<code>/books/9</code>: 500, because the <code>Optional</code> is empty."
+},
+{
+"letter": "D",
+"html": "<code>/books/1</code>: 204, because <code>of</code> sends no body."
+},
+{
+"letter": "E",
+"html": "<code>/books/1</code>: 200 with <code>{\"title\":\"Dune\",\"author\":\"Herbert\"}</code>."
+}
+],
+"h": "46ba5bed285b4009a4ffde1daccad6bd8e159bfc43b054fbe0ad7ec32e9304b1"
+},
+{
+"id": "a10",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "<code>library.properties</code> contains <code>loan.days=21</code>. The context starts with <code>AppConfig</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Configuration\n@PropertySource(\"classpath:library.properties\")\npublic class AppConfig {\n    @Bean\n    public LoanPolicy policy(\n            @Value(\"${loan.days}\") int days, Clock clock) {\n        return new LoanPolicy(days, clock);\n    }\n\n    @Bean\n    public Clock clock() { return Clock.systemUTC(); }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The <code>LoanPolicy</code> bean has the name <code>policy</code>."
+},
+{
+"letter": "B",
+"html": "The <code>LoanPolicy</code> bean has the name <code>loanPolicy</code>, after its class."
+},
+{
+"letter": "C",
+"html": "The start fails: <code>@Value</code> is not allowed on the parameter of a <code>@Bean</code> method."
+},
+{
+"letter": "D",
+"html": "The policy receives <code>21</code> and the <code>Clock</code> bean."
+},
+{
+"letter": "E",
+"html": "The policy receives <code>null</code> for <code>clock</code>, because <code>clock()</code> comes later in the class."
+}
+],
+"h": "7fdeee843436404e4a5eb8cbc974f440f5d9ed1a1242eb4a03f7f2aa39d2d97f"
+},
+{
+"id": "c16",
+"section": "Security",
+"choose": 1,
+"html": "The application has <code>spring-boot-starter-security</code>, no other security configuration and this bean. <code>application.properties</code> sets <code>spring.security.user.name=clerk</code> and <code>spring.security.user.password=pw</code>. Which logins get 200 for <code>GET /books</code> with HTTP Basic?",
+"blocks": [
+{
+"main": false,
+"code": "@Bean\npublic UserDetailsService users() {\n    return new InMemoryUserDetailsManager(\n            User.withUsername(\"lib\")\n                    .password(\"{noop}secret\")\n                    .roles(\"LIBRARIAN\").build());\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>clerk:pw</code> and <code>lib:secret</code>"
+},
+{
+"letter": "B",
+"html": "Only <code>lib:secret</code>"
+},
+{
+"letter": "C",
+"html": "Only <code>clerk:pw</code>"
+},
+{
+"letter": "D",
+"html": "None: the application does not start with two user sources."
+}
+],
+"h": "7ed8dbe8e7d01d2b78f36ff5f84b3069fb1ff6f51c783fba4dc7829aa49057cc"
+},
+{
+"id": "b14",
+"section": "Spring Boot",
+"choose": 2,
+"html": "<code>application.properties</code> holds these three lines, and a bean reads two of the keys. The application starts with the argument <code>--library.name=\"Old Town Library\"</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "library.name=City Library\nlibrary.welcome=Welcome to ${library.name}\nlibrary.motto=${library.slogan:Read more}"
+},
+{
+"main": false,
+"code": "@Component\npublic class Texts {\n    @Value(\"${library.welcome}\") private String welcome;\n    @Value(\"${library.motto}\") private String motto;\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>welcome</code> is <code>Welcome to Old Town Library</code>."
+},
+{
+"letter": "B",
+"html": "<code>welcome</code> is <code>Welcome to City Library</code>."
+},
+{
+"letter": "C",
+"html": "<code>welcome</code> is <code>Welcome to ${library.name}</code>: a properties file resolves no placeholders."
+},
+{
+"letter": "D",
+"html": "<code>motto</code> is <code>Read more</code>."
+},
+{
+"letter": "E",
+"html": "The start fails, because <code>library.slogan</code> is set nowhere."
+}
+],
+"h": "92c796d885427d9d17c240b7f0e0d9bdc05fcf3b17980a638b893a241619c5bf"
+},
+{
+"id": "b06",
+"section": "Transactions",
+"choose": 1,
+"html": "Both tables are empty. <code>main</code> calls <code>lend(\"Ann\")</code> on the bean and catches the exception. What do the tables contain then?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class LoanService {\n    @Autowired private JdbcTemplate jdbc;\n\n    @Transactional\n    public void lend(String member) {\n        jdbc.update(\"insert into loan (member)\"\n                + \" values (?)\", member);\n        audit(\"lent to \" + member);\n        throw new IllegalStateException(\"card expired\");\n    }\n\n    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void audit(String text) {\n        jdbc.update(\"insert into audit (text)\"\n                + \" values (?)\", text);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>loan</code> is empty, <code>audit</code> holds <code>lent to Ann</code>."
+},
+{
+"letter": "B",
+"html": "<code>loan</code> holds Ann, <code>audit</code> holds <code>lent to Ann</code>."
+},
+{
+"letter": "C",
+"html": "<code>loan</code> is empty, <code>audit</code> is empty."
+},
+{
+"letter": "D",
+"html": "<code>loan</code> holds Ann, <code>audit</code> is empty."
+}
+],
+"h": "dbe2da63e26d1a77ebf3b29548479d003dff8d7baceb6e0da5cdf2c4984e4ec6"
+},
+{
+"id": "c17",
+"section": "Security",
+"choose": 2,
+"html": "The configuration below also declares the users <code>ann</code> with the role <code>MEMBER</code> and <code>lib</code> with the role <code>LIBRARIAN</code>. Clients log in with HTTP Basic and the right password, or send no credentials. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "http.authorizeRequests()\n        .antMatchers(HttpMethod.GET, \"/books/**\")\n            .permitAll()\n        .antMatchers(\"/books/**\").hasRole(\"LIBRARIAN\")\n        .anyRequest().authenticated()\n        .and().httpBasic()\n        .and().csrf().disable();"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "An anonymous <code>GET /loans</code> gets 200."
+},
+{
+"letter": "B",
+"html": "An anonymous <code>GET /books/1</code> gets 200."
+},
+{
+"letter": "C",
+"html": "<code>ann</code> gets 403 for <code>DELETE /books/1</code>."
+},
+{
+"letter": "D",
+"html": "<code>lib</code> gets 403 for <code>DELETE /books/1</code>."
+},
+{
+"letter": "E",
+"html": "An anonymous <code>DELETE /books/1</code> gets 200."
+}
+],
+"h": "089a2612375c40652adc2b32f931cd7ae7bc0b4baf13b251a5d431fad83edaea"
+},
+{
+"id": "b17",
+"section": "JPA and Spring Data",
+"choose": 1,
+"html": "The project uses <code>spring-boot-starter-data-jpa</code>. The table <code>book</code> has the columns <code>id</code>, <code>title</code>, <code>author</code> and <code>copies</code>. What happens at the start?",
+"blocks": [
+{
+"main": false,
+"code": "@Entity\npublic class Book {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n    private String title;\n    private String author;\n    @Column(name = \"copies\")\n    private int stock;\n}\n\npublic interface BookRepository\n        extends JpaRepository<Book, Long> {\n    List<Book> findByCopiesGreaterThan(int min);\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "The context does not start: <code>Book</code> has no property <code>copies</code>."
+},
+{
+"letter": "B",
+"html": "It starts, and <code>findByCopiesGreaterThan(1)</code> returns three books."
+},
+{
+"letter": "C",
+"html": "It starts, and the first call of <code>findByCopiesGreaterThan</code> throws."
+},
+{
+"letter": "D",
+"html": "It starts, and <code>findByCopiesGreaterThan(1)</code> returns an empty list."
+}
+],
+"h": "68abd264137bbee9a08c0f5dd1a02e5cb08079df50102a0ebc6917659eaacb6e"
+},
+{
+"id": "b04",
+"section": "JDBC",
+"choose": 2,
+"html": "The <code>book</code> table holds its five starting rows. <code>main</code> calls <code>copiesOf(\"Lem\")</code>, <code>copiesOf(\"Austen\")</code> and <code>copiesOf(\"Tolkien\")</code>. Which two statements are true?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": false,
+"code": "@Repository\npublic class Catalog {\n    @Autowired private JdbcTemplate jdbc;\n\n    public String copiesOf(String author) {\n        try {\n            Integer n = jdbc.queryForObject(\"select copies\"\n                    + \" from book where author = ?\",\n                    Integer.class, author);\n            return author + \" \" + n;\n        } catch (IncorrectResultSizeDataAccessException e) {\n            return author + \" ?\";\n        }\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>copiesOf(\"Tolkien\")</code> returns <code>\"Tolkien ?\"</code>."
+},
+{
+"letter": "B",
+"html": "<code>copiesOf(\"Austen\")</code> returns <code>\"Austen 1\"</code>, the first row it finds."
+},
+{
+"letter": "C",
+"html": "<code>copiesOf(\"Austen\")</code> returns <code>\"Austen ?\"</code>."
+},
+{
+"letter": "D",
+"html": "<code>copiesOf(\"Tolkien\")</code> throws an <code>EmptyResultDataAccessException</code>."
+},
+{
+"letter": "E",
+"html": "<code>copiesOf(\"Tolkien\")</code> returns <code>\"Tolkien null\"</code>."
+}
+],
+"h": "c72d74288096fb723efe30c53e2fa6cc9ecc177c90a9497de7ce1ccbff964bf7"
+},
+{
+"id": "c07",
+"section": "Spring MVC and REST",
+"choose": 1,
+"html": "A client sends <code>PUT /books/1</code> with <code>Content-Type: application/json</code> and no body. What does it get?",
+"blocks": [
+{
+"main": false,
+"code": "@RestController\npublic class BookController {\n    @PutMapping(\"/books/{id}\")\n    public String replace(@PathVariable long id,\n                          @RequestBody Book book) {\n        return \"replaced \" + id + \" with \" + book;\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "200, and <code>book</code> is <code>null</code> in the method."
+},
+{
+"letter": "B",
+"html": "415 Unsupported Media Type, the method does not run"
+},
+{
+"letter": "C",
+"html": "200, and <code>book</code> is an empty <code>Book</code>."
+},
+{
+"letter": "D",
+"html": "400 Bad Request, the method does not run"
+}
+],
+"h": "c48582500d914cda11622bb4477db6ac2fa4acf59357422cba84a1f2cb2aa8e1"
+},
+{
+"id": "a17",
+"section": "AOP",
+"choose": 1,
+"html": "<code>@EnableAspectJAutoProxy</code> is active. <code>main</code> calls <code>lend</code>, <code>findByMember</code>, <code>findByTitle</code> and <code>add</code> once each. Which lines does the aspect print?",
+"blocks": [
+{
+"main": false,
+"code": "@Aspect\n@Component\npublic class CheckAspect {\n    @Pointcut(\"execution(* *..LoanService.*(..))\")\n    void loans() { }\n\n    @Pointcut(\"execution(* find*(..))\")\n    void finders() { }\n\n    @Before(\"loans() && !finders()\")\n    public void check(JoinPoint jp) {\n        System.out.println(\"check \"\n                + jp.getSignature().getName());\n    }\n}\n\n@Component\npublic class LoanService {\n    public void lend(String member) { }\n    public void findByMember(String member) { }\n}\n\n@Component\npublic class Catalog {\n    public void findByTitle(String title) { }\n    public void add(String title) { }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>check lend</code>, no other line"
+},
+{
+"letter": "B",
+"html": "<code>check lend</code> and <code>check add</code>"
+},
+{
+"letter": "C",
+"html": "<code>check lend</code> and <code>check findByMember</code>"
+},
+{
+"letter": "D",
+"html": "Nothing, the start fails: <code>loans()</code> is not public."
+}
+],
+"h": "3a8fef248ccad7831329b791796218ac18af77a44424a57900fb18d6415c250d"
+},
+{
+"id": "c06",
+"section": "Spring MVC and REST",
+"choose": 2,
+"html": "A client sends <code>GET /loans/x</code> and <code>GET /loans/closed</code>. <code>Integer.parseInt(\"x\")</code> throws a <code>NumberFormatException</code>, which extends <code>IllegalArgumentException</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@RestController\npublic class LoanController {\n    @GetMapping(\"/loans/{id}\")\n    public String find(@PathVariable String id) {\n        if (id.equals(\"closed\")) {\n            throw new IllegalStateException(\"closed\");\n        }\n        return \"loan \" + Integer.parseInt(id);\n    }\n}\n\n@RestControllerAdvice\npublic class LoanAdvice {\n    @ExceptionHandler(RuntimeException.class)\n    @ResponseStatus(HttpStatus.CONFLICT)\n    public String conflict() { return \"conflict\"; }\n\n    @ExceptionHandler(IllegalArgumentException.class)\n    @ResponseStatus(HttpStatus.BAD_REQUEST)\n    public String bad() { return \"bad\"; }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>/loans/x</code>: 400 with <code>bad</code>."
+},
+{
+"letter": "B",
+"html": "<code>/loans/x</code>: 409 with <code>conflict</code>."
+},
+{
+"letter": "C",
+"html": "<code>/loans/closed</code>: 409 with <code>conflict</code>."
+},
+{
+"letter": "D",
+"html": "<code>/loans/closed</code>: 500 Internal Server Error."
+},
+{
+"letter": "E",
+"html": "The application does not start."
+}
+],
+"h": "b7e1d0789a5308aca7281f3c948f25fe681d96efd0fbd3e7abf88227918ea135"
+},
+{
+"id": "c10",
+"section": "Testing",
+"choose": 2,
+"html": "<code>AppConfig</code> declares one <code>Catalog</code> bean. <code>SecondTest</code> is a copy of <code>FirstTest</code> with another name. Both classes run in one Maven build. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@SpringJUnitConfig(AppConfig.class)\nclass FirstTest {\n    @Autowired\n    ApplicationContext context;\n    @Autowired\n    Catalog catalog;\n\n    @Test\n    void one() { /* uses context and catalog */ }\n\n    @Test\n    void two() { /* uses context and catalog */ }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "Spring creates the context twice, once for each class."
+},
+{
+"letter": "B",
+"html": "JUnit uses one <code>FirstTest</code> object for both test methods."
+},
+{
+"letter": "C",
+"html": "<code>SecondTest</code> gets the same context object as <code>FirstTest</code>."
+},
+{
+"letter": "D",
+"html": "In <code>two()</code>, <code>catalog</code> is <code>null</code>: Spring injects into the first test object only."
+},
+{
+"letter": "E",
+"html": "The constructor of <code>Catalog</code> runs once in the whole build."
+}
+],
+"h": "08a826ba2e0a5ff4b52f4157cbcfa0b1bfca6bb7411682c7c344b82ea61e4ff6"
+},
+{
+"id": "b03",
+"section": "JDBC",
+"choose": 1,
+"html": "What happens with this class?",
+"blocks": [
+{
+"main": false,
+"code": "@Repository\npublic class LoanDao {\n    @Autowired private JdbcTemplate jdbc;\n\n    public int lend(String member) {\n        try {\n            return jdbc.update(\"insert into loan (member)\"\n                    + \" values (?)\", member);\n        } catch (SQLException e) {\n            return -1;\n        }\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "It compiles, and <code>lend</code> returns <code>-1</code> when the insert fails."
+},
+{
+"letter": "B",
+"html": "It compiles, and <code>lend</code> returns <code>1</code> for each new loan."
+},
+{
+"letter": "C",
+"html": "It does not compile: <code>lend</code> must declare <code>throws DataAccessException</code>."
+},
+{
+"letter": "D",
+"html": "It does not compile: nothing in the <code>try</code> block throws <code>SQLException</code>."
+}
+],
+"h": "dcee877322f819512906334fc1a30631ae6ab8bfc0968fae874ad47152aa5600"
+},
+{
+"id": "b10",
+"section": "Transactions",
+"choose": 2,
+"html": "<code>LoanService.lend</code> has <code>@Transactional</code> and inserts into <code>loan</code>. <code>AuditService.log</code> has <code>@Transactional(propagation = Propagation.REQUIRES_NEW)</code> and inserts into <code>audit</code>. Both tables are empty. Which two statements are true after the test?",
+"blocks": [
+{
+"main": false,
+"code": "@SpringBootTest\n@Transactional\nclass LendTest {\n    @Autowired private LoanService loans;\n    @Autowired private AuditService audit;\n\n    @Test\n    void lendsAndLogs() {\n        loans.lend(\"Ann\");\n        audit.log(\"lent to Ann\");\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>loan</code> is empty again."
+},
+{
+"letter": "B",
+"html": "<code>audit</code> still holds <code>lent to Ann</code>."
+},
+{
+"letter": "C",
+"html": "<code>audit</code> is empty again."
+},
+{
+"letter": "D",
+"html": "<code>loan</code> still holds Ann."
+},
+{
+"letter": "E",
+"html": "The test fails at the call of <code>log</code>."
+}
+],
+"h": "f2c74285bf8d3a5c6bdff7f70e0142ecdccaf403cb3247227579661ab59e02a1"
+},
+{
+"id": "a01",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "The context starts with <code>AppConfig</code>. How many <code>Catalog</code> objects exist right after the start?",
+"blocks": [
+{
+"main": false,
+"code": "@Configuration\npublic class AppConfig {\n    @Bean\n    @Scope(\"prototype\")\n    public Catalog catalog() {\n        return new Catalog();\n    }\n\n    @Bean\n    public LoanService loanService() {\n        return new LoanService(catalog());\n    }\n\n    @Bean\n    public ReturnService returnService() {\n        return new ReturnService(catalog());\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>1</code>: the proxied <code>catalog()</code> returns the same object to both services."
+},
+{
+"letter": "B",
+"html": "<code>0</code>: the container creates a prototype bean only in <code>getBean</code>."
+},
+{
+"letter": "C",
+"html": "<code>2</code>: each service gets a new object from the container."
+},
+{
+"letter": "D",
+"html": "<code>3</code>: one at the start, then one more for each service."
+}
+],
+"h": "3acccdb6a05ce458b303643957263816fb1306ef0f8009316cf45956a3d37e2c"
+},
+{
+"id": "c14",
+"section": "Testing",
+"choose": 1,
+"html": "Three test classes run in one Maven build, in this order. Each carries <code>@SpringBootTest</code> without attributes and finds the same application. How many application contexts does Spring create?",
+"blocks": [
+{
+"main": false,
+"code": "@SpringBootTest\nclass CatalogTest {\n    @Autowired Catalog catalog;\n    // tests\n}\n\n@SpringBootTest\nclass LoanTest {\n    @MockBean Catalog catalog;\n    // tests\n}\n\n@SpringBootTest\nclass MemberTest {\n    @Autowired Catalog catalog;\n    // tests\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "One, all three classes share it."
+},
+{
+"letter": "B",
+"html": "Three, one for each class."
+},
+{
+"letter": "C",
+"html": "One, and the mock of <code>LoanTest</code> replaces <code>Catalog</code> for all three."
+},
+{
+"letter": "D",
+"html": "Two: <code>LoanTest</code> needs a context of its own."
+}
+],
+"h": "a423a103b6fa0282448a9069131d8c1cf1ee716ce6ab344492f258377730f1a6"
+},
+{
+"id": "a02",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "The context starts with <code>AppConfig</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "package library.config;\n@Configuration\n@ComponentScan(\"library.service\")\npublic class AppConfig { }\n\npackage library.service;\n@Configuration\n@ComponentScan(\"library.audit\")\npublic class ExtraConfig {\n    @Bean\n    public Clock clock() { return Clock.systemUTC(); }\n}\n\npackage library.service;\n@Service\npublic class LoanService { }\n\npackage library.audit;\n@Component\npublic class AuditLog { }\n\npackage library.web;\n@Component\npublic class Printer { }"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>ExtraConfig</code> is a bean, but Spring ignores its <code>@Bean</code> method."
+},
+{
+"letter": "B",
+"html": "The context holds a <code>Clock</code> bean from <code>ExtraConfig</code>."
+},
+{
+"letter": "C",
+"html": "<code>AuditLog</code> is no bean: a scanned class cannot start another scan."
+},
+{
+"letter": "D",
+"html": "<code>AuditLog</code> and <code>LoanService</code> are beans."
+},
+{
+"letter": "E",
+"html": "<code>Printer</code> is a bean as well."
+}
+],
+"h": "16275585b7cac706c9585ec53918d6b3a57d8a0bcff89a978453d1074eaaf9f9"
+},
+{
+"id": "a16",
+"section": "AOP",
+"choose": 1,
+"html": "<code>@EnableAspectJAutoProxy</code> is active. <code>main</code> calls <code>service.lend(\"Ann\")</code> and then <code>service.renew(\"Ben\")</code>. What does the program print?",
+"blocks": [
+{
+"main": false,
+"code": "@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\npublic @interface Audited { String value(); }\n\n@Aspect\n@Component\npublic class AuditAspect {\n    @Before(\"@annotation(audited) && args(member)\")\n    public void log(Audited audited, String member) {\n        System.out.println(audited.value() + \" by \" + member);\n    }\n}\n\n@Component\npublic class LoanService {\n    @Audited(\"loan\")\n    public void lend(String member) {\n        System.out.println(\"lend \" + member);\n    }\n    public void renew(String member) {\n        System.out.println(\"renew \" + member);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>loan by Ann</code>, <code>lend Ann</code>, <code>loan by Ben</code>, <code>renew Ben</code>"
+},
+{
+"letter": "B",
+"html": "<code>loan by Ann</code>, <code>lend Ann</code>, <code>renew Ben</code>"
+},
+{
+"letter": "C",
+"html": "<code>lend Ann</code>, <code>loan by Ann</code>, <code>renew Ben</code>"
+},
+{
+"letter": "D",
+"html": "Nothing: the start fails, <code>@annotation</code> needs the full type name."
+}
+],
+"h": "af30275891997b826a950de23c0eb01502cbe5a2b13bcf8c45f689f0dcea34a3"
+},
+{
+"id": "c03",
+"section": "Spring MVC and REST",
+"choose": 2,
+"html": "<code>src/main/resources</code> holds <code>public/rules.html</code>, <code>static/hours.html</code> and <code>templates/home.html</code>. There is no template engine. The application also has this controller. A browser requests <code>/rules.html</code>, <code>/hours.html</code>, <code>/home.html</code> and <code>/static/hours.html</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@RestController\npublic class HoursController {\n    @GetMapping(\"/hours.html\")\n    public String hours() {\n        return \"controller\";\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>/rules.html</code> returns the file from <code>public/</code>."
+},
+{
+"letter": "B",
+"html": "<code>/hours.html</code> returns the file from <code>static/</code>."
+},
+{
+"letter": "C",
+"html": "<code>/home.html</code> returns the file from <code>templates/</code>."
+},
+{
+"letter": "D",
+"html": "<code>/hours.html</code> returns <code>controller</code>."
+},
+{
+"letter": "E",
+"html": "<code>/static/hours.html</code> returns the file from <code>static/</code>."
+}
+],
+"h": "52407ac23843f8100eda054b00a7cb8c2347eea7a2678bea09b527a631f22bfe"
+},
+{
+"id": "a08",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 2,
+"html": "The context starts with <code>AppConfig</code>. Which two statements are true?",
+"blocks": [
+{
+"main": false,
+"code": "@Configuration\n@Import({SummerConfig.class, WinterConfig.class})\npublic class AppConfig {\n    @Bean\n    @Profile(\"default\")\n    public Hours defaultHours() {\n        return new Hours(\"default\");\n    }\n}\n\n@Configuration\n@Profile(\"summer\")\npublic class SummerConfig {\n    @Bean\n    public Hours summerHours() {\n        return new Hours(\"summer\");\n    }\n}\n\n@Configuration\n@Profile(\"!summer\")\npublic class WinterConfig {\n    @Bean\n    public Hours winterHours() {\n        return new Hours(\"winter\");\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "With the profile <code>summer</code> active, the context holds <code>summerHours</code> and <code>defaultHours</code>."
+},
+{
+"letter": "B",
+"html": "Without an active profile, the context holds <code>winterHours</code> and <code>defaultHours</code>."
+},
+{
+"letter": "C",
+"html": "With the profile <code>summer</code> active, <code>summerHours</code> is the only <code>Hours</code> bean."
+},
+{
+"letter": "D",
+"html": "Without an active profile, <code>@Import</code> registers <code>SummerConfig</code> as well, so all three <code>Hours</code> beans exist."
+},
+{
+"letter": "E",
+"html": "With the profile <code>winter</code> active, the context holds <code>winterHours</code> and <code>defaultHours</code>."
+}
+],
+"h": "4e01fdf4df2c7f3ddca7a36d13fe529bc9f5631207e4b33a3c25f17205fea818"
+},
+{
+"id": "c11",
+"section": "Testing",
+"choose": 1,
+"html": "<code>AppConfig</code> declares a <code>Catalog</code> bean whose <code>count()</code> returns <code>5</code>. The test runs with JUnit 5. What happens?",
+"blocks": [
+{
+"main": false,
+"code": "@ContextConfiguration(classes = AppConfig.class)\nclass CatalogTest {\n    @Autowired\n    Catalog catalog;\n\n    @Test\n    void counts() {\n        System.out.println(catalog.count());\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "It prints <code>5</code>."
+},
+{
+"letter": "B",
+"html": "It fails before the test: the context does not start."
+},
+{
+"letter": "C",
+"html": "It fails with a <code>NullPointerException</code>: <code>catalog</code> is <code>null</code>."
+},
+{
+"letter": "D",
+"html": "It fails: there is no bean of type <code>Catalog</code>."
+}
+],
+"h": "692967d3c0e59e6987d5156c052ac8fb243cd260694bf50f2627f269680627a6"
+},
+{
+"id": "b08",
+"section": "Transactions",
+"choose": 1,
+"html": "<code>title</code> is unique, and the book Dune exists. <code>loan</code> is empty. <code>main</code> calls <code>donate(\"Ann\", \"Dune\")</code> on the bean and catches any exception. What is the result?",
+"blocks": [
+{
+"main": false,
+"code": "@Service\npublic class CatalogService {\n    @Autowired private JdbcTemplate jdbc;\n\n    @Transactional(noRollbackFor =\n            DataIntegrityViolationException.class)\n    public void donate(String member, String title) {\n        jdbc.update(\"insert into loan (member)\"\n                + \" values (?)\", member);\n        jdbc.update(\"insert into book (title, copies)\"\n                + \" values (?, 1)\", title);\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>loan</code> is empty, and <code>main</code> gets the <code>DuplicateKeyException</code>."
+},
+{
+"letter": "B",
+"html": "<code>loan</code> holds Ann, and <code>main</code> gets no exception."
+},
+{
+"letter": "C",
+"html": "<code>loan</code> is empty, and <code>main</code> gets an <code>UnexpectedRollbackException</code>."
+},
+{
+"letter": "D",
+"html": "<code>loan</code> holds Ann, and <code>main</code> gets the <code>DuplicateKeyException</code>."
+}
+],
+"h": "5b52135a75d3990dffb29d75b4d94733644fdcdaaae61f5f05a428cf969c010b"
+},
+{
+"id": "b02",
+"section": "JDBC",
+"choose": 2,
+"html": "The <code>book</code> table holds its five starting rows. <code>main</code> calls <code>byAuthor()</code> once. Which two statements are true?",
+"blocks": [
+{
+"roomtable": true
+},
+{
+"main": false,
+"code": "@Repository\npublic class Catalog {\n    @Autowired private JdbcTemplate jdbc;\n\n    public Map<String, List<String>> byAuthor() {\n        return jdbc.query(\"select author, title from book\"\n                + \" order by id\", rs -> {\n            Map<String, List<String>> map = new TreeMap<>();\n            while (rs.next()) {\n                String author = rs.getString(\"author\");\n                map.computeIfAbsent(author,\n                        a -> new ArrayList<>())\n                   .add(rs.getString(\"title\"));\n            }\n            return map;\n        });\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>byAuthor().size()</code> is <code>5</code>: one entry per row."
+},
+{
+"letter": "B",
+"html": "<code>byAuthor().get(\"Austen\")</code> is <code>[Emma, Persuasion]</code>."
+},
+{
+"letter": "C",
+"html": "<code>query()</code> calls the lambda five times, once per row."
+},
+{
+"letter": "D",
+"html": "<code>byAuthor().size()</code> is <code>4</code>."
+},
+{
+"letter": "E",
+"html": "The class does not compile: the lambda fits more than one callback type."
+}
+],
+"h": "0180977d1eb68b1658d85df29ddce8b5c531a8ebf1730170a71f93a897f58816"
+},
+{
+"id": "c01",
+"section": "Spring MVC and REST",
+"choose": 1,
+"html": "A client sends <code>POST /books</code> with <code>Content-Type: application/json</code> and the body <code>{\"title\":\"Dune\",\"pages\":412}</code>. <code>Book</code> has the properties <code>title</code> and <code>author</code>, with getters and setters. What does the client get?",
+"blocks": [
+{
+"main": false,
+"code": "@RestController\npublic class BookController {\n    @PostMapping(\"/books\")\n    public String add(@RequestBody Book book) {\n        return book.getTitle() + \" by \" + book.getAuthor();\n    }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "400 Bad Request"
+},
+{
+"letter": "B",
+"html": "415 Unsupported Media Type"
+},
+{
+"letter": "C",
+"html": "200 with <code>Dune by null</code>"
+},
+{
+"letter": "D",
+"html": "500 Internal Server Error"
+}
+],
+"h": "1454fed8beaba43d20ddcf25cb888308c47987d877e54fc384f9b49aa092642a"
+},
+{
+"id": "a03",
+"section": "Container, configuration, properties, profiles, SpEL",
+"choose": 1,
+"html": "The context starts with <code>BookStore</code>, <code>MemberStore</code> and <code>LoanService</code>. What does <code>storeName()</code> return?",
+"blocks": [
+{
+"main": false,
+"code": "public interface Store<T> { String name(); }\n\n@Component\npublic class BookStore implements Store<Book> {\n    public String name() { return \"books\"; }\n}\n\n@Component\npublic class MemberStore implements Store<Member> {\n    public String name() { return \"members\"; }\n}\n\n@Component\npublic class LoanService {\n    private final Store<Book> store;\n\n    public LoanService(Store<Book> store) {\n        this.store = store;\n    }\n    public String storeName() { return store.name(); }\n}"
+}
+],
+"options": [
+{
+"letter": "A",
+"html": "<code>books</code>: Spring compares the generic type of the parameter."
+},
+{
+"letter": "B",
+"html": "Nothing: the start fails, two beans implement <code>Store</code>."
+},
+{
+"letter": "C",
+"html": "<code>members</code>: Spring takes the bean registered last."
+},
+{
+"letter": "D",
+"html": "Nothing: the start fails, a constructor parameter cannot be generic."
+}
+],
+"h": "06691aec7a89d5397795e6d68135b6749ad4b8cb43906539be33e2b96831463d"
+},
+{
+"id": "c09",
+"section": "Spring MVC and REST",
+"choose": 2,
+"html": "<code>rest</code> is a <code>RestTemplate</code>, <code>url</code> points to <code>GET /books/1</code>, which answers with <code>{\"title\":\"Dune\",\"author\":\"Herbert\"}</code>. Which two expressions give the text <code>Dune</code>?",
+"blocks": [],
+"options": [
+{
+"letter": "A",
+"html": "<code>rest.getForObject(url, String.class)</code>"
+},
+{
+"letter": "B",
+"html": "<code>rest.getForEntity(url, Book.class).getBody().getTitle()</code>"
+},
+{
+"letter": "C",
+"html": "<code>rest.getForEntity(url, Book.class).getHeaders().getFirst(\"title\")</code>"
+},
+{
+"letter": "D",
+"html": "<code>rest.getForObject(url, Map.class).get(\"title\")</code>"
+},
+{
+"letter": "E",
+"html": "<code>rest.headForHeaders(url).getFirst(\"title\")</code>"
+}
+],
+"h": "3aa1d011b449869e4e64dd0f9e213dfc5ce98b6b7f79e8faf8a9563e70c85d7a"
+}
+];
+const SALT = "kb2-final-mock";
+const MINUTES = 130, PASS = 46, STORE = "kb2-final-mock-exam";
+
+const ASSUMPTIONS = `
+  <p>Two kinds of question. Questions on the container, configuration, properties, profiles, SpEL and AOP are plain Spring 5.3
+  (Java 17): <code>main</code> creates an <code>AnnotationConfigApplicationContext</code> with the classes the question names, without Spring Boot.</p>
+  <p>Questions on JDBC, transactions, Spring Boot and JPA are a Spring Boot 2.5 application with <code>spring-boot-starter-jdbc</code>
+  (<code>spring-boot-starter-data-jpa</code> where the question says so) and an embedded H2 database. There, in the block marked
+  <code>main</code>, <code>context</code> is the context that <code>SpringApplication.run</code> returned, and <code>jdbc</code> is the
+  <code>JdbcTemplate</code> that Boot created.</p>
+  <p>Imports, package lines, getters and setters are left out, package names are shortened, and everything outside the code shown is
+  configured without errors.</p>
+  <p>The tables: <code>book</code> has the columns <code>id</code> (generated), <code>title</code> (<code>not null</code>, unique),
+  <code>author</code> and <code>copies</code>. <code>loan</code> has <code>id</code> and <code>member</code>, <code>audit</code> has
+  <code>id</code> and <code>text</code>, both with generated ids.</p>
+  <p>No profile is active, and there are no other properties, constraints or surrounding transactions than the question shows.
+  <code>main</code> calls the beans it gets from <code>context</code>, that is, through their proxies.</p>
+  <p>Each question starts with a fresh application and database: <code>book</code> holds its five starting rows, and the other two tables are empty.
+  The questions that depend on these rows show them again.</p>
+  <table class="review" style="max-width:420px"><tr><th>id</th><th>title</th><th>author</th><th>copies</th></tr><tr><td>1</td><td>Dune</td><td>Herbert</td><td>3</td></tr><tr><td>2</td><td>Emma</td><td>Austen</td><td>1</td></tr><tr><td>3</td><td>Ulysses</td><td>Joyce</td><td>0</td></tr><tr><td>4</td><td>Persuasion</td><td>Austen</td><td>2</td></tr><tr><td>5</td><td>Solaris</td><td>Lem</td><td>4</td></tr></table>`;
+
+const ROOMTABLE = `<div class="small" style="margin-top:4px">Table <code>book</code>, the five starting rows</div>
+  <table class="review roomtable"><tr><th>id</th><th>title</th><th>author</th><th>copies</th></tr><tr><td>1</td><td>Dune</td><td>Herbert</td><td>3</td></tr><tr><td>2</td><td>Emma</td><td>Austen</td><td>1</td></tr><tr><td>3</td><td>Ulysses</td><td>Joyce</td><td>0</td></tr><tr><td>4</td><td>Persuasion</td><td>Austen</td><td>2</td></tr><tr><td>5</td><td>Solaris</td><td>Lem</td><td>4</td></tr></table>`;
+
+// ---------- SHA-256 (works from file:// in every browser) ----------
+function sha256(text) {
+  const bytes = new TextEncoder().encode(text);
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const len = bytes.length, total = ((len + 9 + 63) >> 6) << 6;
+  const m = new Uint8Array(total); m.set(bytes); m[len] = 0x80;
+  const bits = len * 8; m[total - 4] = bits >>> 24; m[total - 3] = bits >>> 16; m[total - 2] = bits >>> 8; m[total - 1] = bits;
+  const w = new Uint32Array(64), rot = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < total; o += 64) {
+    for (let i = 0; i < 16; i++) w[i] = (m[o+4*i] << 24) | (m[o+4*i+1] << 16) | (m[o+4*i+2] << 8) | m[o+4*i+3];
+    for (let i = 16; i < 64; i++) {
+      const s0 = rot(w[i-15], 7) ^ rot(w[i-15], 18) ^ (w[i-15] >>> 3), s1 = rot(w[i-2], 17) ^ rot(w[i-2], 19) ^ (w[i-2] >>> 10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
+}
+
+// ---------- state ----------
+let state = load() || fresh();
+let timerId = null;
+
+function fresh() {
+  return { phase: "start", name: "", current: 0, endsAt: 0, finishedAt: 0, answers: QUESTIONS.map(() => []), marked: QUESTIONS.map(() => false), from: "question" };
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE));
+    return s && s.answers && s.answers.length === QUESTIONS.length ? s : null;
+  } catch (e) { return null; }
+}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { } }
+
+const $ = id => document.getElementById(id);
+const answered = i => state.answers[i].length === QUESTIONS[i].choose;
+const isRight = i => answered(i) && sha256(QUESTIONS[i].id + "|" + SALT + "|" + state.answers[i].slice().sort().join("")) === QUESTIONS[i].h;
+const chooseText = q => q.choose === 2 ? "(Choose two.)" : "(Choose one.)";
+
+// ---------- timer ----------
+function startTimer() {
+  if (timerId) clearInterval(timerId);
+  tick();
+  timerId = setInterval(tick, 1000);
+}
+function tick() {
+  if (state.phase !== "question" && state.phase !== "review") { $("time").textContent = ""; return; }
+  const left = Math.max(0, Math.round((state.endsAt - Date.now()) / 1000));
+  const hh = Math.floor(left / 3600), mm = Math.floor(left % 3600 / 60), ss = left % 60;
+  $("time").textContent = "Time remaining " + hh + ":" + String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+  $("time").classList.toggle("low", left <= 300);
+  if (left === 0) finish(true);
+}
+
+// ---------- screens ----------
+function render() {
+  $("count").textContent = state.phase === "question" ? "Question " + (state.current + 1) + " of " + QUESTIONS.length : "";
+  if (state.phase === "start") renderStart();
+  else if (state.phase === "question") renderQuestion();
+  else if (state.phase === "review") renderReview();
+  else if (state.phase === "result") renderResult();
+  else if (state.phase === "look") renderLook();
+  tick();
+  $("page").parentElement.scrollTop = 0;
+}
+
+function renderStart() {
+  $("page").innerHTML = `
+    <h1>Final Mock Exam</h1>
+    <p class="sub">The container, configuration, properties, profiles, SpEL, AOP, JdbcTemplate, transactions, Spring Boot, JPA and Spring Data</p>
+    <ol class="rules">
+      <li>${QUESTIONS.length} questions, ${MINUTES} minutes, the pace of the real exam. No notes, no IDE, no running code.</li>
+      <li>The timer starts when you click <b>Start exam</b> and does not stop. When the time is up, the exam ends by itself.</li>
+      <li>Each question says how many answers to choose. A question counts only if exactly the right answers are chosen.</li>
+      <li><b>Mark for review</b> flags a question. <b>Review</b> shows all questions with their status, and you can jump to any of them.</li>
+      <li>Training pass mark: ${PASS} of ${QUESTIONS.length} (${Math.round(100 * PASS / QUESTIONS.length)}&nbsp;%). The real exam reports a scaled score (pass at 300), which does not convert into a fixed percentage.</li>
+      <li>After <b>End exam</b> you see your score and which questions you got right. The explanations are in the solution PDF.</li>
+    </ol>
+    <h2>Assumptions for all questions</h2>
+    <div class="box">${ASSUMPTIONS}</div>
+    <p class="small">You can open these assumptions at any time during the exam. Your answers are kept in this browser, so a reload does not lose them.</p>`;
+  $("footer").innerHTML = `<div class="spacer"></div><button class="primary" id="go">Start exam</button>`;
+  $("go").onclick = () => {
+    state.phase = "question"; state.current = 0; state.endsAt = Date.now() + MINUTES * 60000;
+    save(); render();
+  };
+}
+
+function questionHtml(i, locked) {
+  const q = QUESTIONS[i];
+  const type = q.choose === 2 ? "checkbox" : "radio";
+  let h = `<div class="qhead"><span>Question ${i + 1}</span>${state.marked[i] && !locked ? '<span class="marked">Marked for review</span>' : ""}</div>`;
+  h += `<p class="qtext">${q.html} <span class="choose">${chooseText(q)}</span></p>`;
+  for (const b of q.blocks) h += b.roomtable ? ROOMTABLE : `<div class="code${b.main ? " main" : ""}"><pre>${escapeHtml(b.code)}</pre></div>`;
+  h += `<div class="options">`;
+  for (const o of q.options) {
+    const on = state.answers[i].includes(o.letter);
+    h += `<div class="opt${on ? " on" : ""}${locked ? " locked" : ""}" data-l="${o.letter}">
+      <input type="${type}" name="q" ${on ? "checked" : ""} ${locked ? "disabled" : ""}><span class="l">${o.letter}.</span><span>${o.html}</span></div>`;
+  }
+  return h + `</div>`;
+}
+
+function renderQuestion() {
+  const i = state.current, q = QUESTIONS[i];
+  $("page").innerHTML = questionHtml(i, false) + `<div class="hint" id="hint"></div>`;
+  for (const el of document.querySelectorAll(".opt")) {
+    el.addEventListener("click", ev => {
+      const l = el.dataset.l, a = state.answers[i];
+      $("hint").textContent = "";
+      if (q.choose === 1) state.answers[i] = [l];
+      else if (a.includes(l)) state.answers[i] = a.filter(x => x !== l);
+      else if (a.length >= 2) { $("hint").textContent = "You have already chosen two answers. Clear one first."; return; }
+      else state.answers[i] = a.concat(l);
+      save();
+      for (const o of document.querySelectorAll(".opt")) {
+        const on = state.answers[i].includes(o.dataset.l);
+        o.classList.toggle("on", on); o.querySelector("input").checked = on;
+      }
+    });
+  }
+  $("footer").innerHTML = `
+    <label class="mark"><input type="checkbox" id="mark" ${state.marked[i] ? "checked" : ""}> Mark for review</label>
+    <button id="assume">Assumptions</button>
+    <div class="spacer"></div>
+    <button id="prev" ${i === 0 ? "disabled" : ""}>&larr; Previous</button>
+    <button id="next">${i === QUESTIONS.length - 1 ? "Review" : "Next &rarr;"}</button>
+    <button id="rev">Review</button>`;
+  $("mark").onchange = e => { state.marked[i] = e.target.checked; save(); renderQuestion(); };
+  $("assume").onclick = showAssumptions;
+  $("prev").onclick = () => { state.current--; save(); render(); };
+  $("next").onclick = () => { if (i === QUESTIONS.length - 1) state.phase = "review"; else state.current++; save(); render(); };
+  $("rev").onclick = () => { state.phase = "review"; save(); render(); };
+}
+
+function statusOf(i) {
+  const parts = [];
+  parts.push(answered(i) ? "Answered" : state.answers[i].length ? '<span class="st-un">Incomplete</span>' : '<span class="st-un">Unanswered</span>');
+  if (state.marked[i]) parts.push('<span class="st-mark">Marked</span>');
+  return parts.join(" &middot; ");
+}
+
+function renderReview(filter) {
+  filter = filter || "all";
+  const open = QUESTIONS.filter((_, i) => !answered(i)).length;
+  const marked = state.marked.filter(Boolean).length;
+  let rows = "";
+  QUESTIONS.forEach((q, i) => {
+    if (filter === "open" && answered(i)) return;
+    if (filter === "marked" && !state.marked[i]) return;
+    rows += `<tr class="row" data-i="${i}"><td>Question ${i + 1}</td><td>${chooseText(q).slice(1, -1)}</td><td>${statusOf(i)}</td></tr>`;
+  });
+  $("page").innerHTML = `
+    <h1>Review</h1>
+    <p class="sub">${QUESTIONS.length - open} of ${QUESTIONS.length} answered, ${open} open, ${marked} marked. Click a question to go back to it.</p>
+    <div class="reviewbar">
+      <button data-f="all">All questions</button>
+      <button data-f="open" ${open ? "" : "disabled"}>Open only (${open})</button>
+      <button data-f="marked" ${marked ? "" : "disabled"}>Marked only (${marked})</button>
+    </div>
+    <table class="review"><tr><th>Question</th><th>Type</th><th>Status</th></tr>${rows || '<tr><td colspan="3">No questions in this view.</td></tr>'}</table>`;
+  for (const b of document.querySelectorAll(".reviewbar button")) b.onclick = () => renderReview(b.dataset.f);
+  for (const r of document.querySelectorAll("tr.row")) r.onclick = () => { state.current = +r.dataset.i; state.phase = "question"; save(); render(); };
+  $("footer").innerHTML = `<button id="assume">Assumptions</button><div class="spacer"></div>
+    <button id="back">Back to question ${state.current + 1}</button><button class="primary" id="end">End exam</button>`;
+  $("assume").onclick = showAssumptions;
+  $("back").onclick = () => { state.phase = "question"; save(); render(); };
+  $("end").onclick = () => confirmEnd(open);
+}
+
+function confirmEnd(open) {
+  dialog(`<h2 style="margin-top:0">End the exam?</h2>
+    <p>${open ? `<b>${open} question${open > 1 ? "s are" : " is"} still open.</b> ` : ""}After ending you cannot change any answer.</p>`,
+    [["Cancel", closeDialog], ["End exam", () => { closeDialog(); finish(false); }, true]]);
+}
+
+function finish(timeUp) {
+  state.phase = "result"; state.finishedAt = Date.now(); state.timeUp = timeUp;
+  save(); closeDialog(); render();
+}
+
+function renderResult() {
+  const right = QUESTIONS.filter((_, i) => isRight(i)).length;
+  const pass = right >= PASS;
+  const used = Math.min(MINUTES * 60, Math.round((state.finishedAt - (state.endsAt - MINUTES * 60000)) / 1000));
+  const bySection = {};
+  QUESTIONS.forEach((q, i) => { const s = bySection[q.section] || (bySection[q.section] = [0, 0]); s[1]++; if (isRight(i)) s[0]++; });
+  let sec = "";
+  for (const [name, [r, t]] of Object.entries(bySection)) sec += `<tr><td>${name}</td><td>${r} of ${t}</td><td>${Math.round(100 * r / t)}&nbsp;%</td></tr>`;
+  let rows = "";
+  QUESTIONS.forEach((q, i) => {
+    const a = state.answers[i].slice().sort().join(", ") || "&ndash;";
+    rows += `<tr class="row" data-i="${i}"><td>${i + 1}</td><td>${q.section}</td><td>${a}</td><td>${isRight(i) ? '<span class="ok">right</span>' : '<span class="no">wrong</span>'}</td></tr>`;
+  });
+  $("page").innerHTML = `
+    <h1>Result</h1>
+    ${state.timeUp ? '<p class="sub">The time was up, the exam ended by itself.</p>' : ""}
+    <div class="score">${right} / ${QUESTIONS.length} <span style="font-size:28px; font-weight:600; color:var(--label)">(${Math.round(100 * right / QUESTIONS.length)}&nbsp;%)</span></div>
+    <div class="verdict ${pass ? "pass" : "fail"}">${pass ? "Passed" : "Not passed"}</div>
+    <p class="sub">Pass mark ${PASS} of ${QUESTIONS.length} (${Math.round(100 * PASS / QUESTIONS.length)}&nbsp;%) &middot; time used ${Math.floor(used / 60)} min ${used % 60} s</p>
+    <h2>By topic</h2>
+    <table class="review" style="max-width:520px"><tr><th>Topic</th><th>Right</th><th></th></tr>${sec}</table>
+    <h2>Your answers</h2>
+    <p class="small">Click a question to look at it again with your answer. The right answers and the explanations are in the solution PDF.</p>
+    <table class="review"><tr><th>#</th><th>Topic</th><th>Your answer</th><th></th></tr>${rows}</table>`;
+  for (const r of document.querySelectorAll("tr.row")) r.onclick = () => { state.current = +r.dataset.i; state.phase = "look"; save(); render(); };
+  $("footer").innerHTML = `<div class="spacer"></div><button id="again">Start again</button>`;
+  $("again").onclick = () => dialog(`<h2 style="margin-top:0">Start again?</h2><p>This deletes your answers and the result.</p>`,
+    [["Cancel", closeDialog], ["Start again", () => { closeDialog(); state = fresh(); save(); render(); }, true]]);
+}
+
+function renderLook() {
+  const i = state.current;
+  $("count").textContent = "Question " + (i + 1) + " of " + QUESTIONS.length;
+  $("page").innerHTML = `<p class="${isRight(i) ? "ok" : "no"}" style="margin-top:0">Your answer: ${state.answers[i].slice().sort().join(", ") || "none"} &middot; ${isRight(i) ? "right" : "wrong"}</p>` + questionHtml(i, true);
+  $("footer").innerHTML = `<button id="res">Back to the result</button><div class="spacer"></div>
+    <button id="prev" ${i === 0 ? "disabled" : ""}>&larr; Previous</button><button id="next" ${i === QUESTIONS.length - 1 ? "disabled" : ""}>Next &rarr;</button>`;
+  $("res").onclick = () => { state.phase = "result"; save(); render(); };
+  $("prev").onclick = () => { state.current--; save(); render(); };
+  $("next").onclick = () => { state.current++; save(); render(); };
+}
+
+// ---------- dialog ----------
+function showAssumptions() { dialog(`<h2 style="margin-top:0">Assumptions for all questions</h2>${ASSUMPTIONS}`, [["Close", closeDialog, true]]); }
+function dialog(content, buttons) {
+  $("dialogPanel").innerHTML = content + `<div class="actions"></div>`;
+  const box = $("dialogPanel").querySelector(".actions");
+  for (const [text, fn, primary] of buttons) {
+    const b = document.createElement("button"); b.textContent = text; if (primary) b.className = "primary"; b.onclick = fn; box.appendChild(b);
+  }
+  $("dialog").classList.add("show");
+}
+function closeDialog() { $("dialog").classList.remove("show"); }
+function escapeHtml(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+if (!QUESTIONS.length) {
+  document.getElementById("page").innerHTML = '<h1>This is only the template</h1><p>It has no questions. Open <code>KB2_D2_Mock_Exam.html</code> in the same folder, built by <code>build_html.py</code>.</p>';
+} else {
+  render();
+  startTimer();
+}
+</script>
+</body>
+</html>
