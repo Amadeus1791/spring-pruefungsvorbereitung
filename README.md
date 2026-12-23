@@ -4,7 +4,7 @@ Slides for the exam training (Spring Certified Professional, 2V0-72.22, Spring 5
 
 ## Contents
 
-- `slides/`: the slides as PDF, one file per block (`D1_B01` = day 1, block 1, `D2_B14` = day 2, block 14)
+- `slides/day1`, `slides/day2`, `slides/day3`: the slides as PDF, one file per block (`D1_B01` = day 1, block 1, `D3_B26` = day 3, block 26)
 - `exams/`: the mock exam of day 1 (30 questions, 70 minutes), with a fillable answer sheet on the last page, its answer key (`..._Key.pdf`) and a solution with an explanation for every option (`..._Solution.pdf`)
 - `exams/D2_Mock_Exam.html`: the mock exam of day 2 (30 questions, 70 minutes) as it feels in the real exam: one question per screen, a timer, mark for review, a review screen and your result at the end. Download it (on GitHub: "Download raw file") and open it in your browser. `exams/D2_Mock_Exam.pdf` is the same exam on paper. `exams/D2_Mock_Exam_Solution.html` shows every question with the right answer and why each option is right or wrong.
 - `exams/D12_Mock_Exam.html`: a second mock exam over days 1 and 2 (30 questions, 70 minutes), all new questions, in the same exam view. `exams/D12_Mock_Exam.pdf` is the same exam on paper. `exams/D12_Mock_Exam_Solution.html` (and the same as `..._Solution.pdf`) shows every question with the right answer and why each option is right or wrong, `exams/D12_Mock_Exam_Key.pdf` has the answers on one page.
@@ -44,5 +44,19 @@ Slides for the exam training (Spring Certified Professional, 2V0-72.22, Spring 5
 | 23 | Auto-configuration |
 | 24 | JPA with Boot |
 | 25 | Spring Data repositories |
+
+## Day 3
+
+| Block | Topic |
+|---|---|
+| 26 | MVC with Boot |
+| 27 | REST controllers |
+| 28 | RestTemplate |
+| 29 | Spring tests |
+| 30 | Boot tests |
+| 31 | Security basics |
+| 32 | URL authorization |
+| 33 | Method security |
+| 34 | Actuator |
 
 The slides of each block are added when the block starts.
